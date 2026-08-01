@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Softy Pro by Veravision | النظام الرقمي الذكي للمطاعم في الجزائر</title>
+    <meta name="description" content="ضاعف أرباح مطعمك بنسبة +25% واقضِ على فوضى أوقات الذروة مع نظام المنيو الرقمي التفاعلي الأول في الجزائر.">
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#f43f5e',
+                        brandDark: '#020617',
+                        brandSlate: '#0f172a',
+                        brandGold: '#f59e0b'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Alpine.js for Reactive Components -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+        }
+        .pink-glow {
+            box-shadow: 0 0 50px -10px rgba(244, 63, 94, 0.35);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f43f5e;
+            cursor: pointer;
+            box-shadow: 0 0 15px #f43f5e;
+        }
+    </style>
+</head>
+<body class="bg-brandDark text-slate-100 font-cairo antialiased selection:bg-brandPink selection:text-white overflow-x-hidden">
+
+    <!-- 1. STICKY TOP SCARCITY BANNER -->
+    <div class="bg-gradient-to-r from-rose-900 via-brandPink to-rose-900 text-white text-xs md:text-sm font-bold py-2.5 px-4 text-center sticky top-0 z-50 shadow-lg flex items-center justify-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+        <span>🔴 عرض خاص لأصحاب المطاعم: متبقي 7 أماكن فقط للتجربة المجانية (48h) هذا الأسبوع في ولايتك!</span>
+    </div>
+
+    <!-- 2. ENTERPRISE NAVIGATION BAR -->
+    <nav class="container mx-auto px-4 py-5 flex items-center justify-between relative z-40">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-brandPink rounded-2xl flex items-center justify-center font-black text-xl text-white shadow-lg shadow-brandPink/40">
+                S
+            </div>
+            <div>
+                <span class="text-xl font-black tracking-wider text-white">SOFTY <span class="text-brandPink">PRO</span></span>
+                <span class="block text-[10px] text-slate-400 font-semibold tracking-widest uppercase">BY VERAVISION AGENCY</span>
+            </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
+            <a href="#calculator" class="hover:text-brandPink transition">حاسبة الخسائر</a>
+            <a href="#demo" class="hover:text-brandPink transition">المعاينة التفاعلية</a>
+            <a href="#workflow" class="hover:text-brandPink transition">كيف يعمل؟</a>
+            <a href="#faq" class="hover:text-brandPink transition">الأسئلة الشائعة</a>
+        </div>
+
+        <a href="#form" class="bg-brandPink hover:bg-rose-600 text-white font-black px-6 py-2.5 rounded-full text-xs md:text-sm transition shadow-lg shadow-brandPink/30 hover:scale-105">
+            احجز تجربتك المجانية
+        </a>
+    </nav>
+
+    <!-- 3. HERO SECTION (ATTENTION) -->
+    <section class="relative pt-8 pb-20 md:pt-16 md:pb-32 overflow-hidden">
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-1/4 right-1/2 translate-x-1/2 w-[600px] h-[600px] bg-brandPink/15 rounded-full blur-[140px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 relative z-10 text-center max-w-5xl">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-slate-900/90 border border-brandPink/40 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold text-brandPink mb-8 shadow-inner">
+                <span>🚀 حلول الترقية الرقمية للمطاعم والمقاهي فـ 58 ولاية</span>
+            </div>
+
+            <!-- Main Headline H1 -->
+            <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-8 text-gradient">
+                حوّل مطعمك إلى مؤسسة رقمية ذكية: ضاعف أرباحك بـ <span class="text-brandPink underline decoration-wavy underline-offset-8">+25%</span> واقضِ على فوضى أوقات الذروة!
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-slate-300 text-base md:text-xl font-medium max-w-3xl mx-auto leading-relaxed mb-10">
+                النظام الرقمي الذكي الذي يقترح الإضافات أوتوماتيكياً للزبائن، ويرسل الطلبات للمطبخ فـ ثانيتين دون أخطاء، دون انتظار النادل، وبلا مصاريف طباعة المنيو الورقي المرتفعة!
+            </p>
+
+            <!-- CTA Buttons Group -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="#form" class="w-full sm:w-auto bg-brandPink hover:bg-rose-600 text-white font-black text-base md:text-lg px-8 py-4 rounded-2xl transition shadow-xl shadow-brandPink/40 hover:scale-105 flex items-center justify-center gap-3">
+                    <span>💬 احصل على تجربة 48 ساعة مجاناً فـ مطعمك</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#demo" class="w-full sm:w-auto glass-panel hover:bg-slate-800 text-slate-200 font-bold text-base px-8 py-4 rounded-2xl transition border border-slate-700 flex items-center justify-center gap-2">
+                    <span>📱 جرب المعاينة التفاعلية 3D</span>
+                </a>
+            </div>
+
+            <!-- Hero Trust Badges -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-8 border-t border-slate-800/80 text-xs md:text-sm font-bold text-slate-400">
+                <div class="flex items-center justify-center gap-2">⚡ <span>تركيب فـ 24 إلى 48 ساعة</span></div>
+                <div class="flex items-center justify-center gap-2">🛡️ <span>تجربة مجانية 100% بدون التزام</span></div>
+                <div class="flex items-center justify-center gap-2">👨‍🍳 <span>ربط مباشر مع شاشة المطبخ</span></div>
+                <div class="flex items-center justify-center gap-2">📍 <span>تغطية وشحن لـ 58 ولاية</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOCIAL PROOF NUMBERS BAR -->
+    <section class="bg-slate-900/60 border-y border-slate-800/80 py-10 relative">
+        <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl md:text-5xl font-black text-white mb-1">+120</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">مطعم ومقهى جزائري مجهز</div>
+            </div>
+            <div>
+                <div class="text-3xl md:text-5xl font-black text-brandPink mb-1">+25%</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">متوسط ارتفاع قيمة الفاتورة</div>
+            </div>
+            <div>
+                <div class="text-3xl md:text-5xl font-black text-white mb-1">0 ثانية</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">وقت انتظار النادل للطلب</div>
+            </div>
+            <div>
+                <div class="text-3xl md:text-5xl font-black text-emerald-400 mb-1">100%</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">دقة توصيل الطلبات للمطبخ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE FINANCIAL LOSS CALCULATOR WIDGET -->
+    <section id="calculator" class="py-20 relative">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-12">
+                <span class="text-brandPink font-black text-xs md:text-sm uppercase tracking-widest block mb-2">📊 حاسبة الخسارة المالية التفاعلية</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">احسب كم تخسر شهرياً بسبب نسيان العمال لإقتراح الإضافات!</h2>
+            </div>
+
+            <!-- Calculator Component (Alpine.js) -->
+            <div x-data="{ 
+                    tables: 15, 
+                    dailyOrders: 100,
+                    get monthlyLoss() {
+                        // Assuming 25% of daily orders miss out on a 150 DZD upsell margin
+                        return Math.round(this.dailyOrders * 150 * 30 * 0.25);
+                    }
+                }" 
+                class="glass-panel p-6 md:p-10 rounded-3xl pink-glow relative">
+                
+                <div class="space-y-8 mb-10">
+                    <!-- Slider 1: Tables -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-bold text-sm md:text-base text-slate-300">عدد الطاولات في مطعمك:</label>
+                            <span class="text-xl font-black text-brandPink bg-slate-900 px-4 py-1 rounded-xl border border-brandPink/30" x-text="tables + ' طاولة'"></span>
+                        </div>
+                        <input type="range" min="5" max="50" x-model="tables" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer custom-slider">
+                    </div>
+
+                    <!-- Slider 2: Daily Orders -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-bold text-sm md:text-base text-slate-300">متوسط الوجبات والطلبات اليومية:</label>
+                            <span class="text-xl font-black text-brandPink bg-slate-900 px-4 py-1 rounded-xl border border-brandPink/30" x-text="dailyOrders + ' طلب/يوم'"></span>
+                        </div>
+                        <input type="range" min="20" max="500" step="10" x-model="dailyOrders" class="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer custom-slider">
+                    </div>
+                </div>
+
+                <!-- Result Box -->
+                <div class="bg-slate-950/90 border-2 border-red-500/50 p-6 rounded-2xl text-center space-y-3">
+                    <p class="text-xs md:text-sm font-bold text-slate-400">⚠️ التقدير المالي للأرباح الضائعة شهرياً فـ مطعمك:</p>
+                    <div class="text-3xl md:text-5xl font-black text-red-500 font-mono tracking-tight" x-text="monthlyLoss.toLocaleString('fr-FR') + ' DZD'"></div>
+                    <p class="text-xs text-slate-300 font-bold">هذه الأموال تروح باطل شهرياً لأن السيرفور لا يملك الوقت لاقتراح (دبل جبن، صوص، عصير) لكل زبون في أوقات الضغط!</p>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <a href="#form" class="inline-block bg-brandPink hover:bg-rose-600 text-white font-black text-sm md:text-base px-8 py-3.5 rounded-xl transition shadow-lg shadow-brandPink/30">
+                        🛑 أوقف هذه الخسارة وفعل السيستام مجاناً 48h
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PAIN POINTS MATRIX (INTEREST) -->
+    <section class="py-20 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-16">
+                <span class="text-brandPink font-black text-xs uppercase tracking-widest block mb-2">❌ المشاكل اليومية</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">هل يعاني مطعمك يومياً من إحدى هذه النزيفات المالية؟</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pain Card 1 -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-800 hover:border-brandPink/50 transition bg-slate-900/80">
+                    <div class="w-14 h-14 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6 text-red-500">
+                        💸
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">ضياع أرباح الإضافات (Upsell)</h3>
+                    <p class="text-slate-400 text-sm font-medium leading-relaxed">
+                        في أوقات الضغط (Rush Hour)، العمال ينهمكون في جلب الأطباق وينسون تماماً إقتراح الإضافات الجانبية، مما يضيع عليك ملايين السنتيمات شهرياً.
+                    </p>
+                </div>
+
+                <!-- Pain Card 2 -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-800 hover:border-brandPink/50 transition bg-slate-900/80">
+                    <div class="w-14 h-14 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6 text-amber-500">
+                        📋
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">تكاليف المنيو الورقي الملوث</h3>
+                    <p class="text-slate-400 text-sm font-medium leading-relaxed">
+                        المنيو الورقي يتسخ بالزيت والماء فـ شهر واحد، تشوه برستيج المطعم، وكل تغيير بسيط في الأسعار يجبرك على إعادة الطباعة بمبالغ باهظة.
+                    </p>
+                </div>
+
+                <!-- Pain Card 3 -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-800 hover:border-brandPink/50 transition bg-slate-900/80">
+                    <div class="w-14 h-14 bg-rose-500/10 border border-rose-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6 text-rose-500">
+                        🌪️
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">فوضى لاشارج وأخطاء الطلب</h3>
+                    <p class="text-slate-400 text-sm font-medium leading-relaxed">
+                        الصراخ والأخطاء المتبادلة بين السيرفور وطباخ المطبخ تتسبب في تأخر الطلبات، زعل الزبائن، ومغادرتهم دون العودة لمطعمك مجدداً.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. LIVE 3D INTERACTIVE MENU & UPSELL SIMULATOR (DESIRE) -->
+    <section id="demo" class="py-20 relative">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-12">
+                <span class="text-brandPink font-black text-xs uppercase tracking-widest block mb-2">📱 تجربة تفاعلية حية</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">جرب بنفسك كيف يطلب الزبون وكيف ترتفع الفاتورة أوتوماتيكياً!</h2>
+                <p class="text-slate-400 text-sm font-bold mt-2">انقر على الأزرار أدناه لمحاكاة هاتف الزبون وشاشة المطبخ في الوقت الفعلي:</p>
+            </div>
+
+            <!-- Simulator Widget Container (Alpine.js State Engine) -->
+            <div x-data="{ 
+                    selectedItem: false,
+                    extraCheese: false,
+                    extraDrink: false,
+                    orderSent: false,
+                    basePrice: 850,
+                    get totalPrice() {
+                        let total = this.basePrice;
+                        if(this.extraCheese) total += 150;
+                        if(this.extraDrink) total += 200;
+                        return total;
+                    },
+                    resetDemo() {
+                        this.selectedItem = false;
+                        this.extraCheese = false;
+                        this.extraDrink = false;
+                        this.orderSent = false;
+                    }
+                }" 
+                class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-slate-900 border border-brandPink/30 p-6 md:p-10 rounded-3xl shadow-2xl">
+                
+                <!-- Phone Mockup Side -->
+                <div class="bg-slate-950 border-4 border-slate-800 rounded-[2.5rem] p-4 shadow-2xl relative overflow-hidden max-w-sm mx-auto w-full">
+                    <!-- Phone Notch & Bar -->
+                    <div class="flex justify-between items-center text-[10px] text-slate-400 px-4 mb-3">
+                        <span>0:00</span>
+                        <div class="w-16 h-3 bg-slate-800 rounded-full"></div>
+                        <span>5G 🔋</span>
+                    </div>
+
+                    <!-- App Header -->
+                    <div class="bg-slate-900 p-3 rounded-xl mb-4 flex justify-between items-center border border-slate-800">
+                        <span class="text-xs font-black text-white">المطعم العصري 🍔</span>
+                        <span class="text-[10px] bg-brandPink/20 text-brandPink font-bold px-2 py-0.5 rounded-md">طاولة #04</span>
+                    </div>
+
+                    <!-- Screen Content -->
+                    <div class="space-y-3">
+                        <template x-if="!selectedItem && !orderSent">
+                            <div class="space-y-3">
+                                <div class="bg-slate-900 p-3 rounded-2xl border border-slate-800 flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-xs font-black text-white">برجر فاخر Gourmet Burger</h4>
+                                        <p class="text-[10px] text-slate-400 font-bold">لحم صافي + صوص خاصة</p>
+                                        <span class="text-xs font-black text-brandPink mt-1 block">850 DZD</span>
+                                    </div>
+                                    <button @click="selectedItem = true" class="bg-brandPink hover:bg-rose-600 text-white text-xs font-black px-3 py-2 rounded-xl transition">
+                                        + اطلب الآن
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- AUTO UPSELL POPUP MODAL SIMULATION -->
+                        <template x-if="selectedItem && !orderSent">
+                            <div class="bg-slate-900 border-2 border-brandPink p-4 rounded-2xl space-y-3 animate-fade-in">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-xs font-black text-white">🧀 اقترحات شهية مع وجبتك:</h4>
+                                    <span class="text-[9px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded font-bold">Auto-Upsell</span>
+                                </div>
+                                
+                                <div class="space-y-2 text-xs">
+                                    <label class="flex items-center justify-between bg-slate-950 p-2 rounded-xl border border-slate-800 cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" x-model="extraCheese" class="accent-brandPink w-4 h-4">
+                                            <span class="font-bold text-white">إضافة دبل جبن شيدر</span>
+                                        </div>
+                                        <span class="font-black text-brandPink">+150 DA</span>
+                                    </label>
+
+                                    <label class="flex items-center justify-between bg-slate-950 p-2 rounded-xl border border-slate-800 cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" x-model="extraDrink" class="accent-brandPink w-4 h-4">
+                                            <span class="font-bold text-white">إضافة عصير طبيعي طازج</span>
+                                        </div>
+                                        <span class="font-black text-brandPink">+200 DA</span>
+                                    </label>
+                                </div>
+
+                                <div class="border-t border-slate-800 pt-2 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-slate-300">الفاتورة الإجمالية:</span>
+                                    <span class="text-sm font-black text-emerald-400" x-text="totalPrice + ' DZD'"></span>
+                                </div>
+
+                                <button @click="orderSent = true" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-2.5 rounded-xl text-xs shadow-lg shadow-emerald-500/30 transition">
+                                    ✅ تأكيد الطلب وإرساله للمطبخ
+                                </button>
+                            </div>
+                        </template>
+
+                        <!-- Order Sent State -->
+                        <template x-if="orderSent">
+                            <div class="bg-emerald-950/40 border border-emerald-500/50 p-6 rounded-2xl text-center space-y-3">
+                                <span class="text-3xl">🎉</span>
+                                <h4 class="text-sm font-black text-emerald-400">تم إرسال طلبك فوراً للمطبخ!</h4>
+                                <p class="text-[10px] text-slate-300 font-bold">بدون انتظار السيرفور وبدون أخطاء.</p>
+                                <button @click="resetDemo()" class="text-[10px] bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
+                                    🔄 إعادة التجربة
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Kitchen Screen (KDS) Simulation Side -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <span class="bg-emerald-500/20 text-emerald-400 text-xs font-black px-3 py-1 rounded-full border border-emerald-500/30">
+                            👨‍🍳 شاشة المطبخ (Kitchen Display)
+                        </span>
+                        <h3 class="text-xl md:text-2xl font-black text-white">كيف يستقبل الطباخ الكوموند فـ الثانية؟</h3>
+                        <p class="text-slate-400 text-xs md:text-sm font-medium leading-relaxed">
+                            بمجرد نقر الزبون على الهاتف، يظهر الطلب فوراً في شاشة المطبخ بألوان واضحة وتفاصيل دقيقة للإضافات، دون صراخ أو ضياع للأوراق!
+                        </p>
+                    </div>
+
+                    <!-- Simulated Kitchen KDS Display -->
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="flex justify-between items-center text-xs border-b border-slate-800 pb-2">
+                            <span class="font-black text-brandPink">تنبيه طلب جديد ⚡</span>
+                            <span class="text-slate-500 font-mono">طاولة #04</span>
+                        </div>
+
+                        <div class="space-y-1 text-xs">
+                            <div class="flex justify-between font-bold text-white">
+                                <span>1x برجر فاخر Gourmet Burger</span>
+                                <span>850 DA</span>
+                            </div>
+                            <template x-if="extraCheese">
+                                <div class="flex justify-between text-emerald-400 text-[11px] font-bold pr-3">
+                                    <span>+ دبل جبن شيدر</span>
+                                    <span>+150 DA</span>
+                                </div>
+                            </template>
+                            <template x-if="extraDrink">
+                                <div class="flex justify-between text-emerald-400 text-[11px] font-bold pr-3">
+                                    <span>+ عصير طبيعي طازج</span>
+                                    <span>+200 DA</span>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-xs font-black">
+                            <span class="text-slate-400">المجموع الصافي:</span>
+                            <span class="text-emerald-400 font-mono text-sm" x-text="totalPrice + ' DZD'"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. WORKFLOW & INTEGRATION (DESIRE) -->
+    <section id="workflow" class="py-20 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-16">
+                <span class="text-brandPink font-black text-xs uppercase tracking-widest block mb-2">⚡ سهولة التجهيز</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">نركبولك السيستام فـ مطعمك فـ أقل من 24 إلى 48 ساعة!</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-3xl text-center space-y-4">
+                    <div class="w-12 h-12 bg-brandPink text-white font-black text-xl rounded-2xl flex items-center justify-center mx-auto">1</div>
+                    <h3 class="text-lg font-bold text-white">ابعث المنيو نتاعك</h3>
+                    <p class="text-slate-400 text-xs font-medium leading-relaxed">ابعثلي قائمة أطباقك فـ الواتساب، وفريقنا يدخل صورك وأسعارك فـ السيستام فـ ساعات.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl text-center space-y-4">
+                    <div class="w-12 h-12 bg-brandPink text-white font-black text-xl rounded-2xl flex items-center justify-center mx-auto">2</div>
+                    <h3 class="text-lg font-bold text-white">استلم حوامل الأكريليك</h3>
+                    <p class="text-slate-400 text-xs font-medium leading-relaxed">توصلك شحنة حوامل الـ QR الفاخرة الخاصة بطاولاتك مطبوعة وجاهزة لولايتك.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl text-center space-y-4">
+                    <div class="w-12 h-12 bg-brandPink text-white font-black text-xl rounded-2xl flex items-center justify-center mx-auto">3</div>
+                    <h3 class="text-lg font-bold text-white">ابدأ التجربة المجانية 48h</h3>
+                    <p class="text-slate-400 text-xs font-medium leading-relaxed">ندربوا طباخ المطبخ فـ 5 دقائق، واستمتع برؤية الفواتير ترتفع ومطعمك يتنظم أوتوماتيكياً!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. DYNAMIC QUALIFICATION FORM (ACTION) -->
+    <section id="form" class="py-20 relative">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="glass-panel p-8 md:p-12 rounded-[2.5rem] pink-glow border-2 border-brandPink/40">
+                
+                <div class="text-center mb-10">
+                    <span class="bg-brandPink/20 text-brandPink border border-brandPink/40 text-xs font-black px-4 py-1.5 rounded-full inline-block mb-3">
+                        🎁 تجربة مجانية 100% بدون أي التزام مالي
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-black text-white mb-3">احجز معاينة السيستام فـ مطعمك لمدة 48 ساعة</h2>
+                    <p class="text-slate-400 text-xs md:text-sm font-bold">عمر البيانات أدناه وسيتصل بك أحد خبراء الترقية الرقمية فـ وكالة Veravision لبدء التجهيز:</p>
+                </div>
+
+                <form @submit.prevent="alert('تم تسجيل طلبك بنجاح! سيتصل بك فريق Veravision في التوقيت المفضل.')" class="space-y-5 text-right">
+                    
+                    <!-- Field 1 & 2: Names -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">اسم المطعم / العلامة التجارية *</label>
+                            <input type="text" required placeholder="مثال: المطعم العصري" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">اسم المدير / المسير (Gérant) *</label>
+                            <input type="text" required placeholder="مثال: محمد أنيس" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Field 3 & 4: Role & Activity -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">الصفة في المطعم *</label>
+                            <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                                <option value="">اختر الصفة...</option>
+                                <option value="owner">صاحب المطعم (Propriétaire)</option>
+                                <option value="gerant">مسير / مدير (Gérant)</option>
+                                <option value="partner">شريك (Associé)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">نوع النشاط *</label>
+                            <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                                <option value="">اختر نوع النشاط...</option>
+                                <option value="fastfood">فاست فود (Fast Food)</option>
+                                <option value="restaurant">مطعم فاخر (Restaurant Classic)</option>
+                                <option value="cafe">مقهى / حلويات (Café & Pâtisserie)</option>
+                                <option value="pizzeria">بيتزا / شاورما (Pizzeria)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Field 5 & 6: Phone & Wilaya -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">رقم الهاتف والواتساب المباشر *</label>
+                            <input type="tel" required placeholder="06XXXXXXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition text-left dir-ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">الولاية *</label>
+                            <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                                <option value="">اختر ولايتك (1 - 58)...</option>
+                                <option value="01">01 - أدرار</option>
+                                <option value="02">02 - الشلف</option>
+                                <option value="03">03 - الأغواط</option>
+                                <option value="04">04 - أم البواقي</option>
+                                <option value="05">05 - باتنة</option>
+                                <option value="06">06 - بجاية</option>
+                                <option value="07">07 - بسكرة</option>
+                                <option value="08">08 - بشار</option>
+                                <option value="09">09 - البليدة</option>
+                                <option value="10">10 - البويرة</option>
+                                <option value="11">11 - تمنراست</option>
+                                <option value="12">12 - تبسة</option>
+                                <option value="13">13 - تلمسان</option>
+                                <option value="14">14 - تيارت</option>
+                                <option value="15">15 - تيزي وزو</option>
+                                <option value="16">16 - الجزائر العاصمة</option>
+                                <option value="17">17 - الجلفة</option>
+                                <option value="18">18 - جيجل</option>
+                                <option value="19">19 - سطيف</option>
+                                <option value="20">20 - سعيدة</option>
+                                <option value="21">21 - سكيكدة</option>
+                                <option value="22">22 - سيدي بلعباس</option>
+                                <option value="23">23 - عنابة</option>
+                                <option value="24">24 - قالة</option>
+                                <option value="25">25 - قسنطينة</option>
+                                <option value="26">26 - المدية</option>
+                                <option value="27">27 - مستغانم</option>
+                                <option value="28">28 - المسيلة</option>
+                                <option value="29">29 - معسكر</option>
+                                <option value="30">30 - ورقلة</option>
+                                <option value="31">31 - وهران</option>
+                                <option value="32">32 - البيض</option>
+                                <option value="33">33 - إليزي</option>
+                                <option value="34">34 - برج بوعريريج</option>
+                                <option value="35">35 - بومرداس</option>
+                                <option value="36">36 - الطارف</option>
+                                <option value="37">37 - تندوف</option>
+                                <option value="38">38 - تسمسيلت</option>
+                                <option value="39">39 - الوادي</option>
+                                <option value="40">40 - خنشلة</option>
+                                <option value="41">41 - سوق أهراس</option>
+                                <option value="42">42 - تيبازة</option>
+                                <option value="43">43 - ميلة</option>
+                                <option value="44">44 - عين الدفلى</option>
+                                <option value="45">45 - النعامة</option>
+                                <option value="46">46 - عين تموشنت</option>
+                                <option value="47">47 - غرداية</option>
+                                <option value="48">48 - غليزان</option>
+                                <option value="49">49 - المغير</option>
+                                <option value="50">50 - المنيعة</option>
+                                <option value="51">51 - أولاد جلال</option>
+                                <option value="52">52 - برج باجي مختار</option>
+                                <option value="53">53 - بني عباس</option>
+                                <option value="54">54 - تيميمون</option>
+                                <option value="55">55 - تقرت</option>
+                                <option value="56">56 - جانت</option>
+                                <option value="57">57 - إن صالح</option>
+                                <option value="58">58 - إن قزام</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Field 7 & 8: Tables & Call Time -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">عدد الطاولات في مطعمك *</label>
+                            <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                                <option value="10">أقل من 10 طاولات</option>
+                                <option value="20" selected>من 10 إلى 25 طاولة</option>
+                                <option value="50">أكثر من 25 طاولة</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">التوقيت المفضل لاتصال فريقنا *</label>
+                            <select required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-brandPink focus:outline-none transition">
+                                <option value="morning">الصباح (09:00 - 12:00)</option>
+                                <option value="afternoon">بعد الظهيرة (13:00 - 17:00)</option>
+                                <option value="evening">المساء (18:00 - 21:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-brandPink hover:bg-rose-600 text-white font-black text-base md:text-lg py-4 rounded-xl transition shadow-xl shadow-brandPink/40 hover:scale-[1.01] mt-4">
+                        🚀 تأكيد حجز المعاينة المجانية 48h فـ مطعمي
+                    </button>
+
+                    <p class="text-[11px] text-center text-slate-400 font-bold mt-3">
+                        🔒 بياناتك محفوظة بأمان مع Veravision Agency. لن نطلب منك أي دفع مالي قبل تجربة السيستام.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-20 bg-slate-900/40 border-t border-slate-800">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16">
+                <span class="text-brandPink font-black text-xs uppercase tracking-widest block mb-2">❓ الأسئلة الشائعة</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">كل ما تحتاج معرفته قبل تجربة السيستام</h2>
+            </div>
+
+            <div class="space-y-4" x-data="{ active: null }">
+                <!-- FAQ Item 1 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button @click="active = (active === 1 ? null : 1)" class="w-full p-6 text-right font-bold text-white flex justify-between items-center text-sm md:text-base">
+                        <span>هل يشتغل السيستام فـ حال انقطاع الإنترنيت؟</span>
+                        <span class="text-brandPink font-black text-xl" x-text="active === 1 ? '-' : '+'"></span>
+                    </button>
+                    <div x-show="active === 1" x-cloak class="px-6 pb-6 text-slate-400 text-xs md:text-sm font-medium leading-relaxed border-t border-slate-800/50 pt-4">
+                        نعم! السيستام مبني ليعمل عبر الشبكة المحلية (Local Wi-Fi Network) داخل المطعم، مما يعني أن الطلبات تصل للمطبخ فوراً حتى لو انقطعت إنترنيت المزود.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button @click="active = (active === 2 ? null : 2)" class="w-full p-6 text-right font-bold text-white flex justify-between items-center text-sm md:text-base">
+                        <span>هل يحتاج عمال المطبخ لتداريب معقدة؟</span>
+                        <span class="text-brandPink font-black text-xl" x-text="active === 2 ? '-' : '+'"></span>
+                    </button>
+                    <div x-show="active === 2" x-cloak class="px-6 pb-6 text-slate-400 text-xs md:text-sm font-medium leading-relaxed border-t border-slate-800/50 pt-4">
+                        لا أبداً! شاشة المطبخ مصممة بألوان كبيرة وأزرار بسيطة جداً (أخضر للطلب الجديد، أحمر للمكتمل)، يستوعبها أي عامل فـ المطبخ في أقل من 5 دقائق.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button @click="active = (active === 3 ? null : 3)" class="w-full p-6 text-right font-bold text-white flex justify-between items-center text-sm md:text-base">
+                        <span>ما هي التكلفة بعد تجربة الـ 48 ساعة المجانية؟</span>
+                        <span class="text-brandPink font-black text-xl" x-text="active === 3 ? '-' : '+'"></span>
+                    </button>
+                    <div x-show="active === 3" x-cloak class="px-6 pb-6 text-slate-400 text-xs md:text-sm font-medium leading-relaxed border-t border-slate-800/50 pt-4">
+                        بعد التجربة ورؤية النتائج بنفسك، التكلفة هي اشتراك سنوي شامل للتجهيز والبرمجة وحوامل الأكريليك بـ 48,000 دج فقط (أي ما يعادل 130 دج فـ اليوم فقط!).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER & BRANDING -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-900 text-center text-xs text-slate-500 font-bold">
+        <div class="container mx-auto px-4 space-y-4">
+            <div class="flex items-center justify-center gap-2 text-white font-black text-lg">
+                <span class="text-brandPink">SOFTY PRO</span> BY VERAVISION AGENCY
+            </div>
+            <p>جميع الحقوق محفوظة © 2026 - وكالة Veravision للترقية الرقمية للمؤسسات والمطاعم في الجزائر</p>
+            <p class="text-slate-600">للاتصال المباشر بالفريق: 0668265230 / 0549802437</p>
+        </div>
+    </footer>
+
+    <!-- 12. STICKY MOBILE CONVERSION BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 border-t border-brandPink/30 p-3 z-50 backdrop-blur-md flex gap-2">
+        <a href="#form" class="flex-1 bg-brandPink text-white font-black py-3 rounded-xl text-center text-xs shadow-lg shadow-brandPink/30">
+            💬 احجز تجربة 48h مجاناً
+        </a>
+        <a href="https://wa.me/213668265230?text=SOFTY" class="bg-emerald-500 text-white font-black p-3 rounded-xl flex items-center justify-center">
+            📲
+        </a>
+    </div>
+
+</body>
+</html>
