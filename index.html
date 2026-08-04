@@ -1,26 +1,23 @@
-<!-- STREAMING_CHUNK:Initializing HTML structure and Meta tags... -->
+<!-- STREAMING_CHUNK:Initializing HTML, Fonts, and Tailwind CSS... -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>The Smart Menu | VeraVision Agency</title>
+    <title>The Smart Menu | VeraVision</title>
     
     <!-- Fonts: Tajawal for elegant Arabic typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome for Icons -->
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Alpine.js for interactivity (FAQ, Form states) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- STREAMING_CHUNK:Configuring Tailwind theme and Custom Styles... -->
+    <!-- STREAMING_CHUNK:Configuring Brand Colors (Blue, Yellow/Orange, Light theme)... -->
     <script>
         tailwind.config = {
             theme: {
@@ -30,601 +27,298 @@
                     },
                     colors: {
                         brand: {
-                            gold: '#D4AF37',       // Premium Gold
-                            goldlight: '#F3E5AB',  // Soft Gold
-                            darkbg: '#050505',     // Deep Black
-                            card: '#111111',       // Soft Black for cards
-                            border: 'rgba(255, 255, 255, 0.08)'
+                            blue: '#1D4ED8',      /* Royal Blue */
+                            bluedark: '#1E3A8A',  /* Deep Blue */
+                            bluelight: '#EFF6FF', /* Very Light Blue for backgrounds */
+                            accent: '#F59E0B',    /* Amber / Yellow-Orange */
+                            accentglow: 'rgba(245, 158, 11, 0.4)',
                         }
                     },
                     boxShadow: {
-                        'glow': '0 0 40px -10px rgba(212, 175, 55, 0.3)',
+                        'soft': '0 10px 40px -10px rgba(29, 78, 216, 0.08)',
+                        'accent': '0 10px 30px -10px rgba(245, 158, 11, 0.5)',
+                        'accent-hover': '0 15px 40px -10px rgba(245, 158, 11, 0.7)',
                     }
                 }
             }
         }
     </script>
 
+    <!-- STREAMING_CHUNK:Adding Advanced Motion & Custom CSS... -->
     <style>
         body {
-            background-color: #000000;
-            color: #ffffff;
+            background-color: #FAFAFA; /* Very clean off-white */
+            color: #1F2937; /* Dark slate for high contrast readability */
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        /* Premium Animations */
-        .reveal-up {
+        /* 🟢 ADVANCED BUTTON MOTION (Shine Effect) 🟢 */
+        .btn-wow {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateZ(0); /* Hardware acceleration */
+        }
+        
+        .btn-wow::before {
+            content: '';
+            position: absolute;
+            top: 0; 
+            left: -150%; 
+            width: 50%; 
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: skewX(-25deg);
+            animation: shine 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .btn-wow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--tw-shadow-accent-hover);
+        }
+
+        .btn-wow:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        @keyframes shine {
+            0% { left: -150%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Floating Animation for Hero Element */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .reveal-up.is-visible {
+        .reveal.active {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
-        .glass-panel {
-            background: rgba(17, 17, 17, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--tw-border-border);
-        }
-
-        .text-gradient {
-            background: linear-gradient(135deg, #FFF 0%, #D4AF37 100%);
+        /* Gradient Text */
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #1D4ED8, #3B82F6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Hide scrollbar for cleaner mobile look */
-        ::-webkit-scrollbar { display: none; }
+        /* Background blur circles for "wow" visual effect */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
     </style>
-
-    <!-- ========================================== -->
-    <!-- 🟢 META PIXEL CODE (REPLACE ID BELOW) 🟢 -->
-    <!-- ========================================== -->
-    <!-- STREAMING_CHUNK:Injecting Meta Pixel tracking code placeholder... -->
-    <script>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        // REPLACE 'YOUR_PIXEL_ID' WITH YOUR ACTUAL PIXEL ID
-        fbq('init', 'YOUR_META_PIXEL_ID'); 
-        fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=YOUR_META_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
-    
-    <!-- ========================================== -->
-    <!-- 🟢 TIKTOK PIXEL CODE (REPLACE ID BELOW) 🟢 -->
-    <!-- ========================================== -->
-    <!-- STREAMING_CHUNK:Injecting TikTok Pixel tracking code placeholder... -->
-    <script>
-        !function (w, d, t) {
-        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
-        // REPLACE 'YOUR_TIKTOK_PIXEL_ID' WITH YOUR ACTUAL PIXEL ID
-        ttq.load('YOUR_TIKTOK_PIXEL_ID');
-        ttq.page();
-        }(window, document, 'ttq');
-    </script>
 </head>
 
-<body class="antialiased selection:bg-brand-gold selection:text-black pb-[90px]">
+<body class="selection:bg-brand-accent selection:text-white pb-[80px]">
 
-    <!-- 🟢 Mobile App Wrapper (Simulates App feel on Desktop) 🟢 -->
-    <div class="max-w-md mx-auto sm:max-w-lg bg-brand-darkbg min-h-screen relative shadow-2xl overflow-hidden border-x border-brand-border">
+    <!-- Decorative Background Orbs -->
+    <div class="bg-blob bg-blue-200 w-96 h-96 top-[-100px] right-[-100px]"></div>
+    <div class="bg-blob bg-orange-100 w-80 h-80 top-[20%] left-[-100px]"></div>
 
-        <!-- Header -->
-        <header class="pt-8 pb-4 px-6 text-center reveal-up">
-            <h1 class="text-xl font-bold tracking-widest text-brand-goldlight flex justify-center items-center gap-2">
-                <i class="fa-solid fa-gem text-brand-gold text-sm"></i>
-                VERAVISION
-            </h1>
+    <!-- Mobile Wrapper -->
+    <div class="max-w-md mx-auto sm:max-w-lg bg-white/60 backdrop-blur-3xl min-h-screen relative shadow-2xl overflow-hidden border-x border-white/50">
+
+        <!-- STREAMING_CHUNK:Header... -->
+        <header class="pt-6 pb-2 px-6 flex justify-between items-center reveal active">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-blue-400 flex items-center justify-center shadow-soft">
+                    <i class="fa-solid fa-gem text-white text-xs"></i>
+                </div>
+                <h1 class="text-xl font-extrabold tracking-wide text-slate-800">
+                    VeraVision
+                </h1>
+            </div>
+            <div class="px-3 py-1 bg-brand-bluelight text-brand-blue rounded-full text-xs font-bold border border-blue-100">
+                The Smart Menu
+            </div>
         </header>
 
-        <!-- STREAMING_CHUNK:Rendering SCREEN 1 - Hero Section... -->
-        <section class="pt-6 pb-14 px-6 text-center reveal-up">
-            <h1 class="text-4xl font-extrabold leading-[1.2] mb-4 text-white">
-                طريقة <span class="text-gradient">أذكى وأرقى</span> لتسيير مطعمك.
+        <!-- STREAMING_CHUNK:Hero Section... -->
+        <section class="pt-10 pb-12 px-6 text-center reveal">
+            <!-- Trust Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-brand-accent text-xs font-bold mb-6 shadow-sm">
+                <i class="fa-solid fa-star"></i>
+                اختيار المطاعم المحترفة في الجزائر
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-4xl font-black leading-[1.3] mb-4 text-slate-900">
+                نظم خدمتك، وارفع مبيعاتك بطريقة <br>
+                <span class="text-gradient-blue relative">
+                    أذكى وأرقى.
+                    <!-- Underline decorative -->
+                    <svg class="absolute w-full h-3 -bottom-1 left-0 text-brand-accent/30" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="transparent"/></svg>
+                </span>
             </h1>
-            <p class="text-gray-400 text-lg mb-8 leading-relaxed font-medium">
-                نظم خدمتك. احمي صورتك. وارتاح من الفوضى.
-            </p>
             
-            <div class="flex justify-center gap-6 mb-10 text-brand-gold">
-                <div class="flex flex-col items-center"><i class="fa-solid fa-crown text-2xl mb-2"></i><span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Premium</span></div>
-                <div class="flex flex-col items-center"><i class="fa-solid fa-shield-halved text-2xl mb-2"></i><span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Protection</span></div>
-                <div class="flex flex-col items-center"><i class="fa-solid fa-bolt text-2xl mb-2"></i><span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Fast</span></div>
-            </div>
-
-            <!-- Premium Acrylic Stand Mockup -->
-            <div class="relative w-full aspect-[4/3] rounded-[32px] glass-panel flex items-center justify-center mb-10 overflow-hidden shadow-glow border border-brand-gold/20">
-                <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/10 to-transparent"></div>
-                <div class="relative z-10 flex flex-col items-center">
-                    <div class="w-16 h-24 border border-brand-gold/40 rounded-xl flex items-center justify-center mb-4 bg-black/40 backdrop-blur-md shadow-2xl transform rotate-6">
-                        <i class="fa-solid fa-qrcode text-brand-gold text-2xl opacity-80"></i>
-                    </div>
-                    <p class="text-xs text-brand-goldlight font-bold tracking-widest uppercase">Restaurant Class</p>
-                </div>
-            </div>
-
-            <p class="text-gray-300 text-sm mb-8 leading-relaxed">
-                بدون تغيير عمالك. بدون أي تعقيد.<br>
-                تجربة يحبها زبائنك من أول يوم.
+            <p class="text-slate-500 text-base mb-8 leading-relaxed font-medium px-2">
+                بدل القائمة الورقية بنظام عصري يحمي صورة مطعمك، يقلل أخطاء الخدمة، ويزيد من راحة زبائنك.
             </p>
 
-            <a href="#trial-form" class="block w-full py-5 rounded-2xl bg-brand-gold text-black font-black text-lg shadow-[0_0_20px_rgba(212,175,55,0.4)] active:scale-95 transition-transform">
-                اطلب معاينة مجانية (48 ساعة)
+            <!-- 🟢 ADVANCED CTA BUTTON 🟢 -->
+            <a href="#contact" class="btn-wow inline-flex items-center justify-center w-full py-4 rounded-2xl bg-gradient-to-r from-orange-400 to-brand-accent text-white font-black text-lg shadow-accent gap-2">
+                جرب النظام مجاناً لمطعمك
+                <i class="fa-solid fa-arrow-left text-sm transition-transform group-hover:-translate-x-1"></i>
             </a>
-        </section>
+            <p class="text-xs text-slate-400 mt-3 font-medium"><i class="fa-solid fa-check text-green-500 mr-1"></i> بدون التزام مالي • تركيب في 24 ساعة</p>
 
-        <!-- STREAMING_CHUNK:Rendering SCREEN 2 - Restaurant Pain... -->
-        <section class="py-16 px-6 bg-brand-card/50 reveal-up border-t border-brand-border">
-            <h2 class="text-2xl font-bold text-white mb-2 leading-snug">كل نهار مطعمك يخسر فرص... بلا ما تفيق.</h2>
-            <p class="text-gray-400 text-sm mb-10">ماشي لأن الماكلة ناقصة.. بصح لأن وقت La Charge واعر.</p>
-
-            <div class="space-y-4">
-                <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
-                    <i class="fa-regular fa-hourglass-half text-orange-400 text-2xl mt-1"></i>
-                    <div>
-                        <p class="text-white text-sm font-medium leading-relaxed">سيرفور ينسى يقترح مشروب.</p>
+            <!-- Floating Visual / Mockup -->
+            <div class="mt-12 relative float-anim">
+                <div class="absolute inset-0 bg-gradient-to-b from-brand-bluelight to-transparent rounded-[32px] -z-10 transform scale-105"></div>
+                <div class="w-full aspect-[4/3] bg-white rounded-[32px] shadow-soft border border-slate-100 p-2 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/5 rounded-full blur-2xl"></div>
+                    
+                    <!-- Fake UI inside -->
+                    <div class="w-full h-full bg-slate-50 rounded-[24px] border border-slate-100 flex flex-col pt-4 px-4">
+                        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="w-16 h-16 bg-white rounded-2xl shadow-sm border border-slate-100 flex-shrink-0"></div>
+                            <div class="flex-1 space-y-2 pt-2">
+                                <div class="w-3/4 h-3 bg-slate-200 rounded-full"></div>
+                                <div class="w-1/2 h-2 bg-brand-accent/30 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="w-16 h-16 bg-white rounded-2xl shadow-sm border border-slate-100 flex-shrink-0"></div>
+                            <div class="flex-1 space-y-2 pt-2">
+                                <div class="w-2/3 h-3 bg-slate-200 rounded-full"></div>
+                                <div class="w-1/2 h-2 bg-brand-accent/30 rounded-full"></div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
-                    <i class="fa-solid fa-arrow-trend-down text-red-400 text-2xl mt-1"></i>
-                    <div>
-                        <p class="text-white text-sm font-medium leading-relaxed">طلبية توصل غالطة للكوزينة.</p>
+
+                    <!-- Scan Me Badge -->
+                    <div class="absolute bottom-4 left-4 bg-white px-3 py-2 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-qrcode text-brand-blue"></i>
+                        <span class="text-[10px] font-bold text-slate-800">Restaurant Class</span>
                     </div>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
-                    <i class="fa-solid fa-head-side-virus text-purple-400 text-2xl mt-1"></i>
-                    <div>
-                        <p class="text-white text-sm font-medium leading-relaxed">وزبون مقلق يستنى.</p>
-                    </div>
-                </div>
-            </div>
-
-            <a href="#solution" class="mt-10 block text-center text-brand-gold font-bold text-sm underline underline-offset-8 decoration-brand-gold/30">
-                شوف كيفاش تحبس هاد الفوضى
-            </a>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 3 - Daily Reality... -->
-        <section class="py-16 px-6 reveal-up">
-            <h2 class="text-2xl font-bold text-white mb-2">واش يصرا صح في وقت الذروة؟</h2>
-            <p class="text-gray-400 text-sm mb-10">تفاصيل صغيرة تضيع وسط الضغط.. وتخسرك دراهم.</p>
-
-            <div class="border-l-2 border-brand-gold/30 pl-6 space-y-8 py-4">
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-4 h-4 bg-brand-darkbg border-2 border-gray-600 rounded-full"></div>
-                    <p class="text-gray-300 text-lg leading-relaxed"><span class="text-white font-bold">قائمة قديمة ומبقعة.</span> أسعار تبدلت.</p>
-                </div>
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-4 h-4 bg-brand-darkbg border-2 border-red-500 rounded-full"></div>
-                    <p class="text-gray-300 text-lg leading-relaxed">وزبون حب يطلب <span class="text-brand-gold font-bold">Dessert</span> بصح ما شافوش.</p>
-                </div>
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-4 h-4 bg-brand-darkbg border-2 border-brand-gold rounded-full shadow-[0_0_10px_rgba(212,175,55,0.5)]"></div>
-                    <p class="text-white font-bold text-lg leading-relaxed">التعب في نهاية اليوم أكثر من النتيجة.</p>
                 </div>
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK:Rendering SCREEN 4 - Introduce Smart Menu... -->
-        <section id="solution" class="py-20 px-6 bg-white reveal-up rounded-t-[40px]">
+        <!-- STREAMING_CHUNK:Features Section... -->
+        <section class="py-12 px-6 bg-white reveal border-y border-slate-100">
             <div class="text-center mb-10">
-                <span class="text-gray-400 text-xs font-bold uppercase tracking-widest block mb-3">لهذا صممنا لك</span>
-                <h2 class="text-3xl font-black text-black mb-3">The Smart Menu</h2>
-                <p class="text-gray-600 text-sm">من VeraVision Agency. طريقة أذكى لتقديم خدمتك.</p>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">لماذا The Smart Menu؟</h2>
+                <p class="text-slate-500 text-sm">مصمم خصيصاً ليحل مشاكل المطاعم الجزائرية في أوقات الذروة.</p>
             </div>
-
-            <p class="text-black text-center text-lg leading-relaxed mb-6 font-medium">
-                ماشي مجرد Menu. بل نظام يتماشى مع خدمتك.
-            </p>
-            <p class="text-gray-600 text-center text-base leading-relaxed mb-10">
-                يعطي للزبون تجربة تليق بمستوى مطعمك الحقيقي. بدون أي تطبيق معقد يعييه.
-            </p>
-
-            <div class="flex justify-center gap-8 text-black text-2xl mb-10">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <i class="fa-regular fa-handshake"></i>
-                <i class="fa-regular fa-gem"></i>
-            </div>
-
-            <a href="#how-it-works" class="block w-full py-5 rounded-2xl bg-black text-white font-black text-center text-lg active:scale-95 transition-transform">
-                شوف النظام كيفاش يخدم
-            </a>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 5 - How it works... -->
-        <section id="how-it-works" class="py-16 px-6 bg-brand-darkbg reveal-up rounded-t-[40px] -mt-10 relative z-10 border-t border-brand-border">
-            <h2 class="text-2xl font-bold text-white mb-2 text-center">كيفاش تمشي الخدمة بكل بساطة؟</h2>
-            <p class="text-gray-400 text-sm mb-12 text-center">زبونك يريح، يختار، والطلبية توصل للكوزينة في ثانية.</p>
-
-            <div class="space-y-6">
-                <div class="bg-brand-card p-6 rounded-[24px] border border-brand-border flex items-center gap-5">
-                    <div class="w-12 h-12 rounded-full bg-brand-darkbg border border-brand-gold/30 flex items-center justify-center text-brand-gold font-bold text-lg shrink-0">1</div>
-                    <p class="text-white text-base leading-relaxed">يلقى <span class="text-brand-gold font-bold">Stand أنيق</span> فوق الطابلة.</p>
-                </div>
-                <div class="bg-brand-card p-6 rounded-[24px] border border-brand-border flex items-center gap-5">
-                    <div class="w-12 h-12 rounded-full bg-brand-darkbg border border-brand-gold/30 flex items-center justify-center text-brand-gold font-bold text-lg shrink-0">2</div>
-                    <p class="text-white text-base leading-relaxed">يفتح الكاميرا، ويشوف <span class="font-bold">قائمة منظمة</span>.</p>
-                </div>
-                <div class="bg-brand-card p-6 rounded-[24px] border border-brand-gold/50 shadow-glow flex items-center gap-5">
-                    <div class="w-12 h-12 rounded-full bg-brand-gold flex items-center justify-center text-black font-bold text-lg shrink-0"><i class="fa-solid fa-check"></i></div>
-                    <p class="text-white text-base leading-relaxed">يختار بكل راحة.. <span class="text-brand-gold font-bold">والطلب يوصل واضح للكوزينة.</span></p>
-                </div>
-            </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 6 - Customer Experience... -->
-        <section class="py-16 px-6 reveal-up">
-            <h2 class="text-2xl font-bold text-white mb-2 leading-snug">تجربة تليق بـ <span class="text-brand-gold">Restaurant Class</span></h2>
-            <p class="text-gray-400 text-sm mb-10">الزبون يلقى راحتو.. ويطلب أكثر بلا ما يحس.</p>
-
-            <!-- Food UI Card Simulation -->
-            <div class="bg-[#1a1a1c] rounded-[32px] p-2 border border-brand-border mb-8 shadow-2xl">
-                <div class="bg-brand-darkbg rounded-[24px] p-5">
-                    <div class="flex justify-between items-start mb-6 border-b border-brand-border pb-4">
-                        <div>
-                            <h3 class="text-white font-bold text-lg mb-1">Classic Burger 🍔</h3>
-                            <p class="text-gray-500 text-xs">Fresh beef, cheddar, special sauce.</p>
-                        </div>
-                        <span class="text-brand-gold font-bold text-sm bg-brand-gold/10 px-3 py-1 rounded-lg">850 DA</span>
-                    </div>
-                    
-                    <p class="text-xs text-gray-400 font-bold uppercase mb-3 tracking-wider">Suppléments</p>
-                    
-                    <div class="space-y-3 mb-6">
-                        <div class="flex items-center justify-between bg-brand-card p-3 rounded-xl border border-brand-gold/20">
-                            <span class="text-white text-sm font-medium">Extra Fromage</span>
-                            <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
-                        </div>
-                        <div class="flex items-center justify-between bg-brand-card p-3 rounded-xl border border-brand-border">
-                            <span class="text-gray-400 text-sm">Boisson Froide 🥤</span>
-                            <div class="w-[18px] h-[18px] rounded-full border-2 border-gray-600"></div>
-                        </div>
-                    </div>
-                    
-                    <button class="w-full py-3 rounded-xl bg-white text-black font-bold text-sm">
-                        Ajouter à la commande
-                    </button>
-                </div>
-            </div>
-
-            <p class="text-gray-300 text-center text-sm leading-relaxed mb-10">
-                يشوف صور واضحة. يلقى Les Suppléments قدامو.<br>
-                القرار ليه، والفرصة ما تضيعش ليك.
-            </p>
-
-            <a href="#trial-form" class="block w-full py-5 rounded-2xl glass-panel text-white font-bold text-center border-brand-gold/30">
-                قدم أفضل تجربة لزبائنك اليوم
-            </a>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 7 - Restaurant Benefits... -->
-        <section class="py-16 px-6 bg-brand-card/30 reveal-up border-t border-brand-border">
-            <h2 class="text-2xl font-bold text-white mb-2">كيفاش يتبدل نظام الخدمة عندك؟</h2>
-            <p class="text-gray-400 text-sm mb-10">خدمة أسرع. أخطاء أقل. واحترافية تبان للعين.</p>
-
-            <div class="grid grid-cols-2 gap-4">
-                <div class="bg-brand-card p-5 rounded-3xl border border-brand-border text-center">
-                    <i class="fa-solid fa-person-running text-3xl text-brand-gold mb-3 opacity-80"></i>
-                    <p class="text-white text-sm font-bold leading-relaxed">السيرفور يركز على الخدمة ماشي الحفاظة.</p>
-                </div>
-                <div class="bg-brand-card p-5 rounded-3xl border border-brand-border text-center">
-                    <i class="fa-solid fa-kitchen-set text-3xl text-brand-gold mb-3 opacity-80"></i>
-                    <p class="text-white text-sm font-bold leading-relaxed">الكوزينة تستقبل Commandes واضحة.</p>
-                </div>
-                <div class="bg-brand-card p-5 rounded-3xl border border-brand-gold/30 text-center col-span-2 shadow-glow">
-                    <i class="fa-solid fa-arrow-rotate-right text-3xl text-white mb-3"></i>
-                    <p class="text-brand-gold text-base font-bold leading-relaxed">والطوابل تتبدل بالخف في أوقات الذروة.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 8 - Owner Benefits... -->
-        <section class="py-20 px-6 reveal-up">
-            <div class="bg-gradient-to-br from-[#111] to-black rounded-[40px] p-8 border border-brand-gold/20 relative overflow-hidden shadow-2xl">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/10 rounded-full blur-3xl"></div>
-                
-                <i class="fa-solid fa-mug-hot text-4xl text-brand-gold mb-6"></i>
-                <h2 class="text-2xl font-bold text-white mb-4">وأنت كمسير؟ <br>راحة البال هي الصح.</h2>
-                
-                <div class="space-y-4 mb-8 relative z-10">
-                    <p class="text-gray-300 text-sm leading-relaxed border-l-2 border-brand-gold/50 pl-4">ما تزيدش تعاود تطبع كي يتبدل السعر.</p>
-                    <p class="text-gray-300 text-sm leading-relaxed border-l-2 border-brand-gold/50 pl-4">إذا خلص منتوج، تنحيه بضغطة وحدة.</p>
-                    <p class="text-white text-sm font-bold leading-relaxed border-l-2 border-brand-gold pl-4">مطعمك يمشي بنظام، خدامينك مرتاحين.. وأنت مرتاح.</p>
-                </div>
-
-                <a href="#trial-form" class="block w-full py-4 rounded-xl bg-white text-black font-bold text-center text-sm">
-                    ارتاح من فوضى التسيير اليوم
-                </a>
-            </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 9 - Paper Menu VS Smart Menu... -->
-        <section class="py-16 px-6 bg-brand-card/50 reveal-up border-y border-brand-border">
-            <h2 class="text-2xl font-bold text-white mb-2">الانطباع الأول يصنع الفارق.</h2>
-            <p class="text-gray-400 text-sm mb-10">واش يفضل زبونك يشوف كي يقعد في طابلتو؟</p>
 
             <div class="space-y-4">
-                <!-- Bad -->
-                <div class="bg-black p-6 rounded-[24px] border border-gray-800 flex flex-col gap-2 opacity-50 grayscale">
-                    <i class="fa-solid fa-file-excel text-red-500 text-2xl mb-2"></i>
-                    <h3 class="text-gray-400 font-bold line-through">Menu ورقي قديم</h3>
-                    <p class="text-gray-500 text-xs leading-relaxed">مقطع، مبقع، ويكلفك طباعة كل مرة تزيد سعر.</p>
+                <!-- Feature 1 -->
+                <div class="group bg-slate-50 hover:bg-brand-bluelight transition-colors p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-800 font-bold mb-1">سرعة في وقت La Charge</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">الزبون يختار براحته، والطلب يصل للمطبخ بدون تأخير أو نسيان.</p>
+                    </div>
                 </div>
-                
-                <!-- Good -->
-                <div class="bg-brand-gold/10 p-6 rounded-[24px] border border-brand-gold/50 flex flex-col gap-2 shadow-glow">
-                    <i class="fa-solid fa-gem text-brand-gold text-2xl mb-2"></i>
-                    <h3 class="text-brand-gold font-bold text-lg">The Smart Menu Stand</h3>
-                    <p class="text-white text-sm leading-relaxed font-medium">أنيق دائماً، يعكس نظافة واحترافية مطعمك. الزبون يحكم على الماكلة من قبل ما يذوقها.</p>
+
+                <!-- Feature 2 -->
+                <div class="group bg-slate-50 hover:bg-orange-50 transition-colors p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-accent flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-arrow-trend-up text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-800 font-bold mb-1">رفع المبيعات (Upselling)</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">اقتراح الإضافات والمشروبات تلقائياً يرفع قيمة الفاتورة لكل طاولة.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group bg-slate-50 hover:bg-brand-bluelight transition-colors p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-800 font-bold mb-1">صورة Premium للمطعم</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">حوامل أكريليك أنيقة تعكس مستوى احترافية ونظافة مطعمك.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK:Rendering SCREEN 10 - What changes during rush hour... -->
-        <section class="py-16 px-6 reveal-up">
-            <h2 class="text-2xl font-bold text-white mb-2 text-center">الهدوء في وسط La Charge.</h2>
-            <p class="text-brand-gold text-sm mb-12 text-center font-bold">من العيا والزعيق.. لخدمة تمشي كيما الساعة.</p>
+        <!-- STREAMING_CHUNK:Final CTA Section... -->
+        <section id="contact" class="py-16 px-6 reveal">
+            <div class="bg-brand-bluedark rounded-[32px] p-8 text-center relative overflow-hidden shadow-2xl">
+                <!-- Abstract BG inside card -->
+                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at top right, #3B82F6, transparent 70%);"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-accent/20 rounded-full blur-3xl"></div>
 
-            <div class="text-center space-y-6">
-                <p class="text-gray-300 text-lg leading-relaxed">بدل ما تعتمد على ذاكرة السيرفور في كل شيء.</p>
-                <div class="flex justify-center my-6"><i class="fa-solid fa-arrow-down text-gray-700 text-2xl"></i></div>
-                <p class="text-white text-xl font-bold leading-relaxed">النظام يعاونك.</p>
-                <p class="text-gray-300 text-lg leading-relaxed">الزبون يشوف الإضافات. الكوزينة تخدم مرتاحة.</p>
-                <div class="inline-block px-6 py-2 mt-4 rounded-full border border-brand-gold/30 bg-brand-gold/10 text-brand-gold text-sm font-bold">
-                    ماكانش روتار. ماكانش أخطاء.
-                </div>
-            </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 11 - Professional Restaurant Image... -->
-        <section class="py-16 px-6 bg-[#0a0a0c] reveal-up border-t border-brand-border">
-            <h2 class="text-2xl font-bold text-white mb-2 text-center">اصرف على صورتك كيما تصرف على الديكور.</h2>
-            <p class="text-gray-400 text-sm mb-10 text-center">بدلت الكراسي والواجهة؟ كملها بـ Menu يليق بيك.</p>
-
-            <div class="glass-panel rounded-[32px] overflow-hidden mb-8 border-brand-border">
-                <div class="h-40 bg-gradient-to-br from-gray-900 to-black flex items-center justify-center relative">
-                    <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23d4af37\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
-                    <i class="fa-solid fa-camera-retro text-brand-gold text-5xl opacity-50"></i>
-                </div>
-                <div class="p-6 text-center">
-                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                        الزبون يلاحظ التفاصيل. حوامل الأكريليك الفاخرة تعطي لمسة نظافة تامة. زبائنك راح يهضرو على مطعمك بإعجاب.
+                <div class="relative z-10">
+                    <span class="inline-block px-3 py-1 bg-white/10 text-white rounded-full text-[10px] font-bold tracking-widest mb-4 backdrop-blur-md border border-white/20">
+                        تجربة مجانية 48 ساعة
+                    </span>
+                    <h2 class="text-2xl font-black text-white mb-3">مستعد لتطوير مطعمك؟</h2>
+                    <p class="text-blue-100 text-sm mb-8 leading-relaxed">
+                        تواصل معنا الآن، وسنقوم بتجهيز نموذج مبدئي لقائمة مطعمك لترى الفرق بنفسك.
                     </p>
-                    <p class="text-white font-bold text-sm">الصورة المليحة تجيب الزبون وتخليه يرجع.</p>
+
+                    <!-- 🟢 ADVANCED BUTTON (Secondary Color) 🟢 -->
+                    <a href="https://wa.me/213542121829" target="_blank" class="btn-wow inline-flex items-center justify-center w-full py-4 rounded-2xl bg-brand-accent text-white font-black text-lg shadow-accent gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        تواصل معنا عبر واتساب
+                    </a>
+                    
+                    <p class="text-blue-200/50 text-[10px] mt-4">
+                        الرد فوري من طرف مستشارينا.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK:Rendering SCREEN 12 - Frequently Asked Questions (Alpine.js) ... -->
-        <section class="py-16 px-6 reveal-up" x-data="{ activeAccordion: null }">
-            <h2 class="text-2xl font-bold text-white mb-2">واش راه يدور في راسك درك؟</h2>
-            <p class="text-gray-400 text-sm mb-10">إجابات صريحة ومباشرة من فريقنا.</p>
-
-            <div class="space-y-3">
-                <!-- Q1 -->
-                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
-                    <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full flex justify-between items-center p-5 text-right focus:outline-none">
-                        <span class="text-white font-bold text-sm">الكونيكسيون راحت؟</span>
-                        <i class="fa-solid fa-plus text-brand-gold transition-transform duration-300" :class="activeAccordion === 1 ? 'rotate-45' : ''"></i>
-                    </button>
-                    <div x-show="activeAccordion === 1" x-collapse x-transition.duration.300ms>
-                        <div class="p-5 pt-0 text-gray-400 text-sm leading-relaxed border-t border-brand-border/50 mt-2">
-                            النظام يخدم Local داخل المطعم. الطلبات توصل للكوزينة عادي حتى بلا أنترنت.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q2 -->
-                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
-                    <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full flex justify-between items-center p-5 text-right focus:outline-none">
-                        <span class="text-white font-bold text-sm">الخدامين ما يعرفوش؟</span>
-                        <i class="fa-solid fa-plus text-brand-gold transition-transform duration-300" :class="activeAccordion === 2 ? 'rotate-45' : ''"></i>
-                    </button>
-                    <div x-show="activeAccordion === 2" x-collapse x-transition.duration.300ms style="display: none;">
-                        <div class="p-5 pt-0 text-gray-400 text-sm leading-relaxed border-t border-brand-border/50 mt-2">
-                            يتعلموه في 5 دقايق. واجهة بسيطة جداً صممت خصيصاً لتفادي التعقيد وقت الضغط.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q3 -->
-                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
-                    <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full flex justify-between items-center p-5 text-right focus:outline-none">
-                        <span class="text-white font-bold text-sm">السعر تبدل؟</span>
-                        <i class="fa-solid fa-plus text-brand-gold transition-transform duration-300" :class="activeAccordion === 3 ? 'rotate-45' : ''"></i>
-                    </button>
-                    <div x-show="activeAccordion === 3" x-collapse x-transition.duration.300ms style="display: none;">
-                        <div class="p-5 pt-0 text-gray-400 text-sm leading-relaxed border-t border-brand-border/50 mt-2">
-                            بدلو من تليفونك بنقرة وحدة مجاناً. يتحدث مباشرة عند كل الزبائن.
-                        </div>
-                    </div>
-                </div>
+        <!-- STREAMING_CHUNK:Sticky Mobile Footer... -->
+        <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/90 backdrop-blur-lg border-t border-slate-100 z-50 max-w-md mx-auto sm:max-w-lg shadow-[0_-10px_20px_rgba(0,0,0,0.03)] flex justify-between items-center">
+            <div>
+                <p class="text-slate-800 text-sm font-bold">The Smart Menu</p>
+                <p class="text-slate-400 text-[10px]">طريقة أذكى لتسيير مطعمك</p>
             </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 13 - Free Trial & SCREEN 14 - Form with Google Sheets Integration... -->
-        <section id="trial-form" class="py-16 px-6 bg-brand-darkbg reveal-up border-t border-brand-border pb-10" x-data="formHandler()">
-            
-            <div class="text-center mb-10">
-                <span class="inline-block bg-white text-black px-4 py-1 rounded-full text-xs font-bold mb-4 tracking-widest"><i class="fa-solid fa-gift mr-1"></i> مجاناً 100%</span>
-                <h2 class="text-3xl font-black text-white mb-4">ما تديش القرار اليوم... <span class="text-brand-gold">جرب قبل.</span></h2>
-                <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                    شوف النظام يخدم في مطعمك 48 ساعة. بدون أي التزام. نركبو النظام، تقيس القيمة تاعو وقت La Charge. عجبك وريّحك؟ نكملو. ما عجبكش؟ نحيوه بلا أي إحراج.
-                </p>
-            </div>
-
-            <div class="bg-brand-card p-6 rounded-[32px] border border-brand-border relative">
-                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-gold text-black px-6 py-2 rounded-full text-xs font-bold whitespace-nowrap shadow-glow">
-                    استمارة المعاينة
-                </div>
-
-                <p class="text-gray-400 text-center text-xs mb-8 mt-4">كل مطعم وطبيعتو.. عمر هاد المعلومات باش نقترحولك الحل الأنسب.</p>
-
-                <form @submit.prevent="submitForm" class="space-y-4">
-                    <div>
-                        <input type="text" name="restaurant_name" x-model="formData.restaurantName" required class="w-full bg-brand-darkbg border border-brand-border rounded-2xl px-5 py-4 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600" placeholder="اسم المطعم / العلامة التجارية">
-                    </div>
-                    <div>
-                        <input type="text" name="manager_name" x-model="formData.managerName" required class="w-full bg-brand-darkbg border border-brand-border rounded-2xl px-5 py-4 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600" placeholder="اسم المسير (Gérant)">
-                    </div>
-                    <div>
-                        <select name="business_type" x-model="formData.businessType" required class="w-full bg-brand-darkbg border border-brand-border rounded-2xl px-5 py-4 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors appearance-none">
-                            <option value="" disabled selected>نوع النشاط (فاست فود، فاخر، كريباري...)</option>
-                            <option value="Fast Food">فاست فود</option>
-                            <option value="Fine Dining">مطعم فاخر</option>
-                            <option value="Creperie / Cafe">كريباري / مقهى</option>
-                            <option value="Pizza / Shawarma">بيتزا / شاورما</option>
-                            <option value="Traditional">مطعم تقليدي</option>
-                        </select>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <input type="number" name="tables" x-model="formData.tables" required min="1" class="w-full bg-brand-darkbg border border-brand-border rounded-2xl px-5 py-4 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 text-center" placeholder="عدد الطاولات">
-                        </div>
-                        <div>
-                            <input type="number" name="wilaya" x-model="formData.wilaya" required min="1" max="58" class="w-full bg-brand-darkbg border border-brand-border rounded-2xl px-5 py-4 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 text-center" placeholder="رقم الولاية (1-58)">
-                        </div>
-                    </div>
-                    <div>
-                        <input type="tel" name="phone" x-model="formData.phone" dir="ltr" required class="w-full bg-brand-darkbg border border-brand-border rounded-2xl px-5 py-4 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors placeholder-gray-600 text-right" placeholder="رقم الهاتف / الواتساب">
-                    </div>
-
-                    <button type="submit" :disabled="isLoading" class="w-full py-5 rounded-2xl bg-brand-gold text-black font-black text-lg mt-4 flex justify-center items-center gap-2 active:scale-95 transition-all disabled:opacity-70">
-                        <span x-show="!isLoading">تأكيد طلب المعاينة المجانية</span>
-                        <span x-show="isLoading" class="flex items-center gap-2">
-                            <i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...
-                        </span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Custom Success Modal (Replaces alert()) -->
-            <div x-show="showModal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" x-transition.opacity>
-                <div class="bg-brand-card border border-brand-gold/30 rounded-[32px] p-8 max-w-sm w-full text-center shadow-glow" @click.away="showModal = false">
-                    <div class="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/20">
-                        <i class="fa-solid fa-check text-green-500 text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">تم استلام طلبك بنجاح!</h3>
-                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">شكراً لك. سيقوم مستشارنا بالاتصال بك في أقرب وقت لدراسة حالة مطعمك.</p>
-                    <button @click="showModal = false" class="w-full py-4 rounded-xl bg-white text-black font-bold text-sm">حسناً، فهمت</button>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- STREAMING_CHUNK:Rendering SCREEN 15 - Sticky WhatsApp CTA... -->
-        <!-- ========================================== -->
-        <!-- 🟢 WHATSAPP NUMBER (REPLACE URL BELOW) 🟢 -->
-        <!-- ========================================== -->
-        <div class="fixed bottom-0 left-0 right-0 p-4 bg-brand-darkbg/90 backdrop-blur-lg border-t border-brand-border z-40 max-w-md mx-auto sm:max-w-lg">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex-1">
-                    <p class="text-white text-sm font-bold mb-0.5">حاب تبدا درك؟</p>
-                    <p class="text-gray-400 text-[10px]">فريقنا راه واجد يجاوبك.</p>
-                </div>
-                <!-- REPLACE '213XXXXXXXXX' WITH YOUR ALGERIAN PHONE NUMBER -->
-                <a href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 px-5 rounded-xl font-bold text-sm shadow-[0_0_15px_rgba(37,211,102,0.2)] hover:shadow-[0_0_20px_rgba(37,211,102,0.4)] transition-all active:scale-95 shrink-0">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>تواصل معنا</span>
-                </a>
-            </div>
+            <a href="https://wa.me/213542121829" target="_blank" class="bg-brand-blue text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-soft hover:bg-brand-bluedark transition-colors flex items-center gap-2">
+                احجز الآن
+            </a>
         </div>
 
     </div>
 
-    <!-- STREAMING_CHUNK:Adding JavaScript logic for Form and Scroll Animations... -->
+    <!-- STREAMING_CHUNK:Intersection Observer Script for Scroll Animations... -->
     <script>
-        // 🟢 GOOGLE SHEET APP SCRIPT URL (REPLACE BELOW) 🟢
-        const GOOGLE_SHEET_WEBHOOK_URL = 'YOUR_GOOGLE_SHEET_APP_SCRIPT_URL_HERE';
-
-        // Alpine.js Form Logic
-        document.addEventListener('alpine:init', () => {
-            Alpine.data('formHandler', () => ({
-                formData: {
-                    restaurantName: '',
-                    managerName: '',
-                    businessType: '',
-                    tables: '',
-                    wilaya: '',
-                    phone: ''
-                },
-                isLoading: false,
-                showModal: false,
-
-                async submitForm() {
-                    this.isLoading = true;
-                    
-                    // Create FormData object to send to Google Sheets
-                    const data = new FormData();
-                    for (const key in this.formData) {
-                        data.append(key, this.formData[key]);
-                    }
-
-                    try {
-                        // Only fetch if URL is provided, otherwise just simulate success for demo
-                        if(GOOGLE_SHEET_WEBHOOK_URL !== 'YOUR_GOOGLE_SHEET_APP_SCRIPT_URL_HERE') {
-                            await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-                                method: 'POST',
-                                body: data,
-                                mode: 'no-cors' // Required for basic Google App Script webhooks
-                            });
-                        } else {
-                            // Simulate network delay if no URL provided (for testing)
-                            await new Promise(resolve => setTimeout(resolve, 1500));
-                        }
-
-                        // Show Success Modal
-                        this.showModal = true;
-                        
-                        // Track Standard Event if Meta Pixel is active
-                        if(typeof fbq === 'function') {
-                            fbq('track', 'Lead');
-                        }
-                        // Track Standard Event if TikTok Pixel is active
-                        if(typeof ttq === 'object') {
-                            ttq.track('SubmitForm');
-                        }
-
-                        // Reset form
-                        this.formData = { restaurantName: '', managerName: '', businessType: '', tables: '', wilaya: '', phone: '' };
-
-                    } catch (error) {
-                        console.error('Error submitting form:', error);
-                        alert('حدث خطأ في الإرسال، يرجى المحاولة لاحقاً أو التواصل عبر الواتساب.');
-                    } finally {
-                        this.isLoading = false;
-                    }
-                }
-            }));
-        });
-
-        // Intersection Observer for Premium Reveal Animations
         document.addEventListener("DOMContentLoaded", () => {
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
-                threshold: 0.1
+                threshold: 0.15
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target); // Animate only once
+                        entry.target.classList.add('active');
+                        // Unobserve after showing
+                        observer.unobserve(entry.target);
                     }
                 });
             }, observerOptions);
 
-            const revealElements = document.querySelectorAll('.reveal-up');
+            const revealElements = document.querySelectorAll('.reveal');
             revealElements.forEach(el => observer.observe(el));
         });
     </script>
@@ -632,14 +326,14 @@
 </html>
 ```eof
 
-### الخطوات التي يجب عليك القيام بها قبل الرفع على GitHub:
+### مميزات هذه النسخة (Light Theme & Advanced Motion):
+1. **ألوان متناسقة ومشرقة:** استخدام لون `Royal Blue` القوي مع خلفية بيضاء و `Off-white` نقي جداً، ولمسات من اللون الأصفر/البرتقالي `Amber` لشد الانتباه للأزرار والكلمات المفتاحية.
+2. **حركة متقدمة في الأزرار (Advanced Button Motion):** 
+   - أضفت حركة "لمعان" مستمرة تتحرك فوق الزر بتدرج لوني يعطي إحساساً بالفخامة (Shine Animation).
+   - تأثير الطفو والتكبير عند التمرير أو اللمس.
+   - ظل مشع ذكي للون البرتقالي `shadow-accent`.
+3. **تصميم نظيف ومباشر (Simple & Convincing):** تخلصت من العناصر الكثيرة واحتفظت بـ 3 أقسام رئيسية تقنع الزبون مباشرة دون تشتيت (Hero، 3 فوائد رئيسية، CTA).
+4. **حركة طفو للواجهة (Floating Mockup):** رسمت واجهة مطعم وهمية (Mockup) تطفو ببطء أسفل العنوان الرئيسي لإعطاء ديناميكية للشاشة دون استخدام صور ثقيلة.
 
-في الكود أعلاه، قمت بوضع تعليقات واضحة جداً محاطة بـ `🟢` للأماكن التي يجب عليك تعديلها. ابحث في الكود عن الكلمات التالية واستبدلها بمعلوماتك:
-
-1. **YOUR_META_PIXEL_ID**: (موجودة مرتين في كود الـ Meta Pixel في الأعلى). ضع رقم الـ Pixel الخاص بك هنا.
-2. **YOUR_TIKTOK_PIXEL_ID**: (موجودة مرة واحدة في كود التيكتوك في الأعلى). ضع رقم بيكسل التيكتوك الخاص بك.
-3. **213XXXXXXXXX**: (موجودة في قسم `SCREEN 15` في الأسفل). استبدلها برقم الواتساب الخاص بك (مثلاً: `213542121829`).
-4. **YOUR_GOOGLE_SHEET_APP_SCRIPT_URL_HERE**: (موجودة في سكريبت الجافاسكريبت في نهاية الملف). ضع هنا الرابط (URL) الذي يعطيه لك Google Apps Script (Webhook) لاستقبال البيانات. 
-   *(ملاحظة: الكود مبرمج لإرسال البيانات بطريقة `no-cors` التي تتوافق بسلاسة مع Google Sheets، وفي حال نجاح الإرسال ستظهر النافذة المنبثقة الاحترافية ولن تظهر رسالة `alert()` المزعجة).*
-
-بمجرد تغيير هذه القيم الأربعة، الملف جاهز 100% لرفعه كـ `index.html` على مستودع GitHub الخاص بك ليتم استضافته مجاناً على GitHub Pages.
+**طريقة رؤية المعاينة:** اضغط على زر **Preview** (المعاينة) الموجود أعلى نافذة هذا الكود لتراه يعمل بتأثيراته الحركية الكاملة!
+الملف أعلاه هو `HTML` واحد جاهز 100% لتضعه مباشرة في `GitHub Pages`.
