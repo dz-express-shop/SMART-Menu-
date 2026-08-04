@@ -18,10 +18,10 @@
             theme: {
                 extend: {
                     colors: {
-                        navyDark: '#080d1a',
+                        navyDark: '#060a17',
                         navySlate: '#0f172a',
-                        navyCard: '#111c3a',
-                        navyBorder: '#1e2d54',
+                        navyCard: '#0f1a36',
+                        navyBorder: '#1c2d58',
                         accentYellow: '#f59e0b',
                         accentYellowHover: '#d97706',
                         brandBlue: '#2563eb',
@@ -38,7 +38,7 @@
                     keyframes: {
                         glow: {
                             '0%': { boxShadow: '0 0 15px rgba(245, 158, 11, 0.2)' },
-                            '100%': { boxShadow: '0 0 30px rgba(245, 158, 11, 0.6)' }
+                            '100%': { boxShadow: '0 0 35px rgba(245, 158, 11, 0.6)' }
                         }
                     }
                 }
@@ -47,41 +47,64 @@
     </script>
 
     <!-- Alpine.js 3.x for Reactive Components -->
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- ================================================================= -->
+    <!-- 📍 META PIXEL & TIKTOK PIXEL TRACKING CODE PLACEHOLDERS           -->
+    <!-- ================================================================= -->
+    <!-- META PIXEL CODE -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        // REPLACE WITH YOUR ACTUAL META PIXEL ID:
+        fbq('init', 'YOUR_META_PIXEL_ID');
+        fbq('track', 'PageView');
+    </script>
+
+    <!-- TIKTOK PIXEL CODE -->
+    <script>
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndVerifyProperties=function(t,e){for(var n=0;n<t.length;n++)ttq[e](t[n])};ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndVerifyProperties(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+          // REPLACE WITH YOUR ACTUAL TIKTOK PIXEL ID:
+          ttq.load('YOUR_TIKTOK_PIXEL_ID');
+          ttq.page();
+        }(window, document, 'ttq');
+    </script>
 
     <style>
         [x-cloak] { display: none !important; }
         .glass-panel {
-            background: rgba(17, 28, 58, 0.85);
+            background: rgba(15, 26, 54, 0.88);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .glass-panel-yellow {
-            background: rgba(245, 158, 11, 0.05);
+            background: rgba(245, 158, 11, 0.06);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(245, 158, 11, 0.25);
+            border: 1px solid rgba(245, 158, 11, 0.3);
         }
         .text-gradient {
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 60%, #f59e0b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .text-gradient-yellow {
-            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .custom-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: #f59e0b;
             cursor: pointer;
             border: 3px solid #ffffff;
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.8);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.9);
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -98,7 +121,7 @@
             <span class="relative inline-flex rounded-full h-3 w-3 bg-navyDark"></span>
         </span>
         <span class="tracking-wide">
-            📣 تنبيه أصحاب المطاعم: متبقي <span class="bg-navyDark text-amber-400 px-2.5 py-0.5 rounded-full font-black" x-text="availableSpots"></span> أماكن فقط للتجربة المجانية (48h) هذا الأسبوع في ولايتك!
+            📣 تنبيه أصحاب المطاعم والفاست فود: متبقي <span class="bg-navyDark text-amber-400 px-2.5 py-0.5 rounded-full font-black" x-text="availableSpots"></span> أماكن فقط للتجربة المجانية (48h) هذا الأسبوع في ولايتك!
         </span>
     </div>
 
@@ -113,7 +136,7 @@
                 <div class="flex items-center gap-2">
                     <span class="text-2xl font-black tracking-tight text-white font-jakarta">VERAVISION <span class="text-amber-400">AGENCY</span></span>
                 </div>
-                <span class="block text-[10px] text-amber-400/90 font-extrabold tracking-widest uppercase">وكالة فيرافزيون للحلول الرقمية</span>
+                <span class="block text-[10px] text-amber-400/90 font-extrabold tracking-widest uppercase">وكالة فيرافزيون لأوتوماتيون المطاعم</span>
             </div>
         </div>
 
@@ -121,7 +144,7 @@
         <nav class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-300">
             <a href="#calculator" class="hover:text-amber-400 transition duration-200">حاسبة الخسائر المالية</a>
             <a href="#simulator" class="hover:text-amber-400 transition duration-200">المعاينة التفاعلية الحية</a>
-            <a href="#comparison" class="hover:text-amber-400 transition duration-200">المقارنة التقنية</a>
+            <a href="#comparison" class="hover:text-amber-400 transition duration-200">المقارنة والبرستيج</a>
             <a href="#onboarding" class="hover:text-amber-400 transition duration-200">طريقة التجهيز</a>
             <a href="#faq" class="hover:text-amber-400 transition duration-200">الأسئلة الشائعة</a>
         </nav>
@@ -134,7 +157,7 @@
     </header>
 
     <!-- 3. HERO SECTION -->
-    <section class="relative pt-10 pb-20 md:pt-20 md:pb-36 overflow-hidden">
+    <section class="relative pt-8 pb-20 md:pt-16 md:pb-32 overflow-hidden">
         <!-- Ambient Background Glow Effects -->
         <div class="absolute top-0 right-1/2 translate-x-1/2 w-[800px] h-[500px] bg-blue-600/15 rounded-full blur-[160px] pointer-events-none"></div>
         <div class="absolute bottom-10 left-10 w-96 h-96 bg-amber-500/10 rounded-full blur-[140px] pointer-events-none"></div>
@@ -143,17 +166,17 @@
             <!-- Trust Category Badge -->
             <div class="inline-flex items-center gap-2.5 bg-navyCard border border-amber-500/30 px-5 py-2 rounded-full text-xs md:text-sm font-extrabold text-amber-400 mb-8 shadow-inner">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                <span>المنظومة الأولى لزيادة أرباح المطاعم والمقاهي في 58 ولاية جزائرية</span>
+                <span>المنظومة الرقمية المخصصة للمطاعم والفاست فود والكريباري في 58 ولاية</span>
             </div>
 
             <!-- Main Headline H1 -->
             <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-8 text-gradient">
-                حوّل مطعمك إلى مؤسسة رقمية ذكية: ضاعف أرباحك بـ <span class="text-amber-400 underline decoration-wavy underline-offset-8">+25%</span> واقضِ على فوضى لاشارج!
+                يا الجيغون (Gérant).. حوّل مطعمك لمؤسسة رقمية كلاس: ضاعف أرباحك بـ <span class="text-amber-400 underline decoration-wavy underline-offset-8">+25%</span> واقضِ على فوضى لاشارج!
             </h1>
 
             <!-- Subheadline -->
             <p class="text-slate-300 text-base md:text-xl font-medium max-w-3xl mx-auto leading-relaxed mb-12">
-                سيستام المنيو التفاعلي الذكي من <strong class="text-amber-400">VERAVISION AGENCY</strong> الذي يقترح الإضافات <span class="text-white font-bold underline decoration-amber-400">(Auto-Upsell)</span> أوتوماتيكياً للزبائن، ويرسل الطلبات لشاشة المطبخ في ثانيتين بدون أخطاء، بدون انتظار السيرفور، وبلا مصاريف طباعة المنيو الورقي!
+                سيستام المنيو الرقمي التفاعلي من <strong class="text-amber-400">VERAVISION AGENCY</strong> الذي يقترح الإضافات <span class="text-white font-bold underline decoration-amber-400">(Auto-Upsell)</span> أوتوماتيكياً للزبون في تلفونو، ويرسل الطلبات لشاشة المطبخ في ثانيتين بدون أخطاء، بدون انتظار السيرفور، وبلا مصاريف طباعة المنيو الورقي الموسخ!
             </p>
 
             <!-- Hero Action Buttons -->
@@ -163,7 +186,7 @@
                     <svg class="w-6 h-6 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
                 <a href="#simulator" class="w-full sm:w-auto glass-panel hover:bg-navyCard text-slate-200 font-bold text-base px-8 py-5 rounded-2xl transition border border-navyBorder flex items-center justify-center gap-2">
-                    <span>📱 جرب المعاينة الحية 3D</span>
+                    <span>📱 جرب المعاينة الحية (Live Demo)</span>
                 </a>
             </div>
 
@@ -194,15 +217,15 @@
             </div>
             <div class="space-y-1">
                 <div class="text-3xl md:text-5xl font-black text-amber-400 font-jakarta">+25%</div>
-                <div class="text-xs md:text-sm font-bold text-slate-400">متوسط ارتفاع فاتورة الزبون</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">ارتفاع متوسط الفاتورة أوتوماتيكياً</div>
             </div>
             <div class="space-y-1">
                 <div class="text-3xl md:text-5xl font-black text-white font-jakarta">0 sec</div>
-                <div class="text-xs md:text-sm font-bold text-slate-400">وقت انتظار النادل لأخذ الطلب</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">وقت انتظار السيرفور لأخذ الطلب</div>
             </div>
             <div class="space-y-1">
                 <div class="text-3xl md:text-5xl font-black text-emerald-400 font-jakarta">100%</div>
-                <div class="text-xs md:text-sm font-bold text-slate-400">دقة نقل طلبات الزبائن للمطبخ</div>
+                <div class="text-xs md:text-sm font-bold text-slate-400">دقة توصيل الطلبات للمطبخ</div>
             </div>
         </div>
     </section>
@@ -211,9 +234,9 @@
     <section id="calculator" class="py-24 relative">
         <div class="container mx-auto px-4 max-w-4xl">
             <div class="text-center mb-14">
-                <span class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest block mb-2">📊 حاسبة الخسائر المالية الصامتة</span>
-                <h2 class="text-2xl md:text-4xl font-black text-white">احسب كم تخسر شهرياً بسبب نسيان العمال لإقتراح الإضافات!</h2>
-                <p class="text-slate-400 text-xs md:text-sm font-medium mt-2">حرك المؤشرات أدناه لمشاهدة التقدير المالي المباشر للأرباح الضائعة في مطعمك:</p>
+                <span class="text-amber-400 font-black text-xs md:text-sm uppercase tracking-widest block mb-2">📊 حاسبة نزيف الأرباح الصامتة</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">احسب كم تخسر شهرياً فـ مطعمك بسبب نسيان العمال لإقتراح الإضافات!</h2>
+                <p class="text-slate-400 text-xs md:text-sm font-medium mt-2">حرك المؤشرات أدناه لمشاهدة التقدير المالي المباشر للأرباح الضائعة في مطعمك يومياً وشغرياً:</p>
             </div>
 
             <!-- Calculator Component -->
@@ -254,13 +277,13 @@
                     <p class="text-xs md:text-sm font-extrabold text-slate-400">⚠️ التقدير المالي للأرباح الضائعة شهرياً في مطعمك:</p>
                     <div class="text-3xl md:text-6xl font-black text-amber-400 font-jakarta tracking-tight" x-text="formattedMonthlyLoss + ' DZD'"></div>
                     <p class="text-xs md:text-sm text-slate-300 font-bold leading-relaxed max-w-2xl mx-auto">
-                        هذه المبالغ تضيع شهرياً لأن العمال تحت الضغط فـ لاشارج ينسون إقتراح <span class="text-amber-400 font-black">(دبل جبن، صوص خاصة، مشروب بارد، أو تحلية)</span> لكل زبون!
+                        هذه الأموال تروح باطل شهرياً لأن الخدامين تحت الضغط فـ لاشارج ينسون إقتراح <span class="text-amber-400 font-black">(دبل جبن، صوص، حمود بوعلام، أو تحلية)</span> لكل زبون!
                     </p>
                 </div>
 
                 <div class="mt-10 text-center">
                     <a href="#qualification-form" class="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-600 text-navyDark font-black text-sm md:text-base px-9 py-4 rounded-2xl transition shadow-xl shadow-amber-500/20 hover:scale-105">
-                        <span>🛑 أوقف هذه الخسارة واطلب التجربة المجانية 48h</span>
+                        <span>🛑 أوقف هذا النزيف واطلب التجربة المجانية 48h</span>
                         <svg class="w-5 h-5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
                 </div>
@@ -272,33 +295,33 @@
     <section id="comparison" class="py-24 bg-navyCard/40 border-y border-navyBorder">
         <div class="container mx-auto px-4 max-w-5xl">
             <div class="text-center mb-16">
-                <span class="text-amber-400 font-black text-xs uppercase tracking-widest block mb-2">⚖️ مقارنة الأداء والنتائج</span>
-                <h2 class="text-2xl md:text-4xl font-black text-white">الفرق بين المنيو الورقي التقليدي وسيستام VERAVISION الذكي</h2>
+                <span class="text-amber-400 font-black text-xs uppercase tracking-widest block mb-2">⚖️ مقارنة الأداء والبرستيج</span>
+                <h2 class="text-2xl md:text-4xl font-black text-white">الفرق بين المنيو الورقي الموسخ وسيستام VERAVISION الذكي</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Old Paper Menu Box -->
                 <div class="bg-navyDark/90 border border-navyBorder p-8 rounded-3xl space-y-6">
                     <div class="flex items-center justify-between border-b border-navyBorder pb-4">
-                        <h3 class="text-xl font-black text-slate-400">❌ المنيو الورقي القديم</h3>
-                        <span class="text-xs font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20">خسارة وفوضى</span>
+                        <h3 class="text-xl font-black text-slate-400">❌ المنيو الورقي الموسخ</h3>
+                        <span class="text-xs font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20">خسارة وإهانة للبرستيج</span>
                     </div>
                     <ul class="space-y-4 text-xs md:text-sm text-slate-400 font-medium">
                         <li class="flex items-start gap-3">
                             <span class="text-rose-500 text-lg">✕</span>
-                            <span>يتسخ بالزيوت ويتلف في أسابيع قليلة ويشوه برستيج المطعم.</span>
+                            <span>يتسخ بالزيوت ويتلف في أسابيع ويخلي مطعمك يبان قديم ومش كلاس.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-rose-500 text-lg">✕</span>
-                            <span>تكاليف طباعة مرتفعة عند أي تغيير بسيط في الأسعار أو الأطباق.</span>
+                            <span>ملايين تروح فـ الطباعة لدى المطابع كل ما تبدل سعر ولا تزيد وجبة.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-rose-500 text-lg">✕</span>
-                            <span>يتطلب وقوف السيرفور بجانب كل طاولة مما يعطل الخدمة في لاشارج.</span>
+                            <span>السيرفور يطول عشان يدي الكوموند والزبائن يملوا من الانتظار فـ لاشارج.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-rose-500 text-lg">✕</span>
-                            <span>ينسى العمال إقتراح الإضافات المدفوعة للزبائن تحت الضغط.</span>
+                            <span>الخدام ينسى يقترح الإضافات وتضيع عليك أرباح محققة كل يوم.</span>
                         </li>
                     </ul>
                 </div>
@@ -307,20 +330,20 @@
                 <div class="glass-panel-yellow p-8 rounded-3xl border-2 border-amber-500/50 space-y-6 relative overflow-hidden shadow-2xl">
                     <div class="flex items-center justify-between border-b border-amber-500/30 pb-4">
                         <h3 class="text-xl font-black text-white">✅ سيستام VERAVISION الذكي</h3>
-                        <span class="text-xs font-black text-navyDark bg-amber-400 px-3 py-1 rounded-full border border-amber-300">أرباح وتنظيم</span>
+                        <span class="text-xs font-black text-navyDark bg-amber-400 px-3 py-1 rounded-full border border-amber-300">أرباح وتنظيم ورقي</span>
                     </div>
                     <ul class="space-y-4 text-xs md:text-sm text-slate-200 font-bold">
                         <li class="flex items-start gap-3">
                             <span class="text-amber-400 text-lg">✓</span>
-                            <span>حوامل أكريليك أنيقة تعطي انطباعاً كلاس وراقياً للزبائن.</span>
+                            <span>حوامل أكريليك أنيقة تعطي انطباعاً راقياً ومودرن للزبائن.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-amber-400 text-lg">✓</span>
-                            <span>تعديل الأسعار والأطباق بنقرة واحدة من هاتفك مجاناً وبدون طباعة.</span>
+                            <span>تعديل الأسعار والأطباق بنقرة واحدة من هاتفك مجاناً وفي ثوانٍ.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-amber-400 text-lg">✓</span>
-                            <span>الزبون يسكاني ويطلب براحته، والطلب يرسل ديريكت للمطبخ.</span>
+                            <span>الزبون يسكاني ويطلب براحته، والطلب يرسل ديريكت لشاشة المطبخ.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-amber-400 text-lg">✓</span>
@@ -499,7 +522,7 @@
     <section id="onboarding" class="py-24 bg-navyCard/40 border-y border-navyBorder">
         <div class="container mx-auto px-4 max-w-5xl">
             <div class="text-center mb-16">
-                <span class="text-amber-400 font-black text-xs uppercase tracking-widest block mb-2">⚡ خطوات التجهيز</span>
+                <span class="text-amber-400 font-black text-xs uppercase tracking-widest block mb-2">⚡ خطوات التجهيز البسيطة</span>
                 <h2 class="text-2xl md:text-4xl font-black text-white">نركبولك السيستام فـ مطعمك فـ أقل من 24 إلى 48 ساعة!</h2>
             </div>
 
@@ -528,7 +551,7 @@
         </div>
     </section>
 
-    <!-- 9. ENTERPRISE QUALIFICATION FORM -->
+    <!-- 9. ENTERPRISE QUALIFICATION CHECKOUT FORM (LEAD CAPTURE) -->
     <section id="qualification-form" class="py-24 relative">
         <div class="container mx-auto px-4 max-w-3xl">
             <div class="glass-panel p-8 md:p-12 rounded-[2.5rem] border-2 border-amber-500/40 shadow-2xl relative overflow-hidden">
@@ -573,8 +596,8 @@
                                 <option value="">اختر نوع النشاط...</option>
                                 <option value="Fast Food">فاست فود (Fast Food)</option>
                                 <option value="Restaurant Classic">مطعم فاخر (Restaurant Classic)</option>
-                                <option value="Café & Pâtisserie">مقهى / حلويات (Café & Pâtisserie)</option>
-                                <option value="Pizzeria">بيتزا / شاورما (Pizzeria)</option>
+                                <option value="Crêperie & Café">كريباري / مقهى (Crêperie & Café)</option>
+                                <option value="Pizzeria & Shawarma">بيتزا / شاورما (Pizzeria & Shawarma)</option>
                             </select>
                         </div>
                     </div>
@@ -583,7 +606,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-bold text-slate-300 mb-2">رقم الهاتف والواتساب المباشر *</label>
-                            <input type="tel" x-model="formPhone" required placeholder="06XXXXXXXX" class="w-full bg-navyDark border border-navyBorder rounded-xl px-4 py-3.5 text-sm text-white focus:border-amber-400 focus:outline-none transition text-left dir-ltr">
+                            <input type="tel" x-model="formPhone" required placeholder="05XXXXXXXX / 06XXXXXXXX" class="w-full bg-navyDark border border-navyBorder rounded-xl px-4 py-3.5 text-sm text-white focus:border-amber-400 focus:outline-none transition text-left dir-ltr">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-300 mb-2">الولاية *</label>
@@ -618,7 +641,7 @@
 
                     <!-- Submit Button -->
                     <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-navyDark font-black text-base md:text-lg py-4 rounded-xl transition shadow-2xl shadow-amber-500/30 hover:scale-[1.01] mt-4 flex items-center justify-center gap-3">
-                        <span>🚀 تأكيد حجز المعاينة المجانية 48h فـ مطعمي</span>
+                        <span>🚀 تأكيد حجز المعاينة المجانية 48h (التواصل فـ الواتساب)</span>
                         <svg class="w-5 h-5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </button>
 
@@ -660,7 +683,7 @@
                 VERAVISION <span class="text-amber-400">AGENCY</span>
             </div>
             <p>جميع الحقوق محفوظة © 2026 - وكالة Veravision للترقية الرقمية للمؤسسات والمطاعم في الجزائر</p>
-            <p class="text-slate-600">للاتصال المباشر بالفريق: 0668265230 / 0549802437</p>
+            <p class="text-slate-500">للاتصال المباشر والواتساب: +213 542 12 18 29</p>
         </div>
     </footer>
 
@@ -688,7 +711,7 @@
         <a href="#qualification-form" class="flex-1 bg-amber-500 text-navyDark font-black py-3.5 rounded-xl text-center text-xs shadow-lg shadow-amber-500/20">
             💬 طلب معاينة مجانية (48h)
         </a>
-        <a href="https://wa.me/213668265230?text=SYSTEM" class="bg-emerald-600 text-white font-black px-4 py-3.5 rounded-xl flex items-center justify-center">
+        <a href="https://wa.me/213542121829?text=SYSTEM" class="bg-emerald-600 text-white font-black px-4 py-3.5 rounded-xl flex items-center justify-center">
             📲
         </a>
     </div>
@@ -739,8 +762,49 @@
                 formTableCount: 'من 10 إلى 25 طاولة',
                 formCallbackTime: 'الصباح (09:00 - 12:00)',
 
+                // Webhook placeholder for Google Sheets (Zapier / Make.com / Apps Script)
+                googleSheetsWebhookUrl: 'https://your-webhook-url-here.com/api/leads',
+
                 submitQualificationForm() {
-                    const phone = "213668265230";
+                    const targetWhatsApp = "213542121829";
+
+                    // 1. Fire Tracking Events
+                    if (typeof fbq === 'function') {
+                        fbq('track', 'Lead', {
+                            content_name: this.formRestoName,
+                            content_category: this.formActivity,
+                            value: 48000,
+                            currency: 'DZD'
+                        });
+                    }
+                    if (typeof ttq === 'object' && typeof ttq.track === 'function') {
+                        ttq.track('SubmitForm', {
+                            content_name: this.formRestoName,
+                            value: 48000,
+                            currency: 'DZD'
+                        });
+                    }
+
+                    // 2. Optional Async Post to Google Sheets Webhook
+                    if (this.googleSheetsWebhookUrl && !this.googleSheetsWebhookUrl.includes('your-webhook-url')) {
+                        fetch(this.googleSheetsWebhookUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                restoName: this.formRestoName,
+                                managerName: this.formManagerName,
+                                role: this.formRole,
+                                activity: this.formActivity,
+                                phone: this.formPhone,
+                                wilaya: this.formWilaya,
+                                tableCount: this.formTableCount,
+                                callbackTime: this.formCallbackTime,
+                                timestamp: new Date().toISOString()
+                            })
+                        }).catch(err => console.log('Sheet Sync Error:', err));
+                    }
+
+                    // 3. Direct WhatsApp Order Pre-filled Message
                     let msg = `🌟 *طلب معاينة مجانية - VERAVISION AGENCY (48h)*\n\n`;
                     msg += `🏪 *المطعم:* ${this.formRestoName}\n`;
                     msg += `👤 *المدير:* ${this.formManagerName} (${this.formRole})\n`;
@@ -750,7 +814,7 @@
                     msg += `🍽️ *عدد الطاولات:* ${this.formTableCount}\n`;
                     msg += `⏰ *التوقيت المفضل لاتصالكم:* ${this.formCallbackTime}\n`;
                     
-                    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+                    window.open(`https://wa.me/${targetWhatsApp}?text=${encodeURIComponent(msg)}`, '_blank');
                 },
 
                 // Social Proof Toast State
@@ -761,7 +825,8 @@
                 toastList: [
                     { r: 'مطعم السلطان - وهران', a: 'طلب تجربة مجانية منذ 3 دقائق' },
                     { r: 'Fast-Food Le Gourmet - بسكرة', a: 'تم تفعيل السيستام بنجاح 🚀' },
-                    { r: 'مقهى النخيل - الجزائر العاصمة', a: 'بدأ تجربة 48 ساعة الآن' },
+                    { r: 'Crêperie La Parisienne - باتنة', a: 'بدأ تجربة 48 ساعة الآن' },
+                    { r: 'مقهى النخيل - الجزائر العاصمة', a: 'طلب معاينة الحوامل المجانية' },
                     { r: 'Pizzeria Bella - قسنطينة', a: 'طلب شحنة أكريليك إضافية' }
                 ],
 
