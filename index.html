@@ -1,339 +1,1153 @@
-<!-- STREAMING_CHUNK:Initializing HTML, Fonts, and Tailwind CSS... -->
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>The Smart Menu | VeraVision</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Softy Pro - نظام المنيو الذكي والطلب المباشر للمطاعم في الجزائر</title>
     
-    <!-- Fonts: Tajawal for elegant Arabic typography -->
+    <!-- Fonts: Cairo & Tajawal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- STREAMING_CHUNK:Configuring Brand Colors (Blue, Yellow/Orange, Light theme)... -->
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'sans-serif'],
-                    },
                     colors: {
                         brand: {
-                            blue: '#1D4ED8',      /* Royal Blue */
-                            bluedark: '#1E3A8A',  /* Deep Blue */
-                            bluelight: '#EFF6FF', /* Very Light Blue for backgrounds */
-                            accent: '#F59E0B',    /* Amber / Yellow-Orange */
-                            accentglow: 'rgba(245, 158, 11, 0.4)',
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            dark: '#0a0f1d',
+                            card: '#131c31',
+                            accent: '#f59e0b'
                         }
                     },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(29, 78, 216, 0.08)',
-                        'accent': '0 10px 30px -10px rgba(245, 158, 11, 0.5)',
-                        'accent-hover': '0 15px 40px -10px rgba(245, 158, 11, 0.7)',
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
-    <!-- STREAMING_CHUNK:Adding Advanced Motion & Custom CSS... -->
     <style>
         body {
-            background-color: #FAFAFA; /* Very clean off-white */
-            color: #1F2937; /* Dark slate for high contrast readability */
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Cairo', sans-serif;
+            background-color: #0a0f1d;
+            color: #f3f4f6;
             overflow-x: hidden;
         }
 
-        /* 🟢 ADVANCED BUTTON MOTION (Shine Effect) 🟢 */
-        .btn-wow {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: translateZ(0); /* Hardware acceleration */
-        }
-        
-        .btn-wow::before {
-            content: '';
-            position: absolute;
-            top: 0; 
-            left: -150%; 
-            width: 50%; 
-            height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
-            transform: skewX(-25deg);
-            animation: shine 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        /* Glassmorphism effects */
+        .glass-panel {
+            background: rgba(19, 28, 49, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .btn-wow:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: var(--tw-shadow-accent-hover);
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .btn-wow:active {
-            transform: translateY(1px) scale(0.98);
-        }
-
-        @keyframes shine {
-            0% { left: -150%; }
-            20% { left: 200%; }
-            100% { left: 200%; }
-        }
-
-        /* Floating Animation for Hero Element */
-        .float-anim {
-            animation: float 6s ease-in-out infinite;
-        }
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* Scroll Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px) scale(0.95);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        /* Gradient Text */
-        .text-gradient-blue {
-            background: linear-gradient(135deg, #1D4ED8, #3B82F6);
+        .gradient-text {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Background blur circles for "wow" visual effect */
-        .bg-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            opacity: 0.6;
+        .gradient-text-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse-glow {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+        }
+
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+
+        /* Simulated Phone Animations */
+        .phone-screen {
+            border: 8px solid #2d3748;
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
     </style>
 </head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
 
-<body class="selection:bg-brand-accent selection:text-white pb-[80px]">
-
-    <!-- Decorative Background Orbs -->
-    <div class="bg-blob bg-blue-200 w-96 h-96 top-[-100px] right-[-100px]"></div>
-    <div class="bg-blob bg-orange-100 w-80 h-80 top-[20%] left-[-100px]"></div>
-
-    <!-- Mobile Wrapper -->
-    <div class="max-w-md mx-auto sm:max-w-lg bg-white/60 backdrop-blur-3xl min-h-screen relative shadow-2xl overflow-hidden border-x border-white/50">
-
-        <!-- STREAMING_CHUNK:Header... -->
-        <header class="pt-6 pb-2 px-6 flex justify-between items-center reveal active">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-blue-400 flex items-center justify-center shadow-soft">
-                    <i class="fa-solid fa-gem text-white text-xs"></i>
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-brand-500/20">
+                    S<span class="text-brand-accent">P</span>
                 </div>
-                <h1 class="text-xl font-extrabold tracking-wide text-slate-800">
-                    VeraVision
-                </h1>
-            </div>
-            <div class="px-3 py-1 bg-brand-bluelight text-brand-blue rounded-full text-xs font-bold border border-blue-100">
-                The Smart Menu
-            </div>
-        </header>
-
-        <!-- STREAMING_CHUNK:Hero Section... -->
-        <section class="pt-10 pb-12 px-6 text-center reveal">
-            <!-- Trust Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-brand-accent text-xs font-bold mb-6 shadow-sm">
-                <i class="fa-solid fa-star"></i>
-                اختيار المطاعم المحترفة في الجزائر
-            </div>
-
-            <!-- Headline -->
-            <h1 class="text-4xl font-black leading-[1.3] mb-4 text-slate-900">
-                نظم خدمتك، وارفع مبيعاتك بطريقة <br>
-                <span class="text-gradient-blue relative">
-                    أذكى وأرقى.
-                    <!-- Underline decorative -->
-                    <svg class="absolute w-full h-3 -bottom-1 left-0 text-brand-accent/30" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="transparent"/></svg>
-                </span>
-            </h1>
-            
-            <p class="text-slate-500 text-base mb-8 leading-relaxed font-medium px-2">
-                بدل القائمة الورقية بنظام عصري يحمي صورة مطعمك، يقلل أخطاء الخدمة، ويزيد من راحة زبائنك.
-            </p>
-
-            <!-- 🟢 ADVANCED CTA BUTTON 🟢 -->
-            <a href="#contact" class="btn-wow inline-flex items-center justify-center w-full py-4 rounded-2xl bg-gradient-to-r from-orange-400 to-brand-accent text-white font-black text-lg shadow-accent gap-2">
-                جرب النظام مجاناً لمطعمك
-                <i class="fa-solid fa-arrow-left text-sm transition-transform group-hover:-translate-x-1"></i>
+                <div>
+                    <span class="text-2xl font-black tracking-tight text-white">Softy<span class="text-brand-500">Pro</span></span>
+                    <span class="block text-[10px] text-gray-400 font-medium tracking-widest uppercase">Smart QR & KDS System</span>
+                </div>
             </a>
-            <p class="text-xs text-slate-400 mt-3 font-medium"><i class="fa-solid fa-check text-green-500 mr-1"></i> بدون التزام مالي • تركيب في 24 ساعة</p>
 
-            <!-- Floating Visual / Mockup -->
-            <div class="mt-12 relative float-anim">
-                <div class="absolute inset-0 bg-gradient-to-b from-brand-bluelight to-transparent rounded-[32px] -z-10 transform scale-105"></div>
-                <div class="w-full aspect-[4/3] bg-white rounded-[32px] shadow-soft border border-slate-100 p-2 flex flex-col items-center justify-center relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/5 rounded-full blur-2xl"></div>
-                    
-                    <!-- Fake UI inside -->
-                    <div class="w-full h-full bg-slate-50 rounded-[24px] border border-slate-100 flex flex-col pt-4 px-4">
-                        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
-                        <div class="flex gap-3 mb-4">
-                            <div class="w-16 h-16 bg-white rounded-2xl shadow-sm border border-slate-100 flex-shrink-0"></div>
-                            <div class="flex-1 space-y-2 pt-2">
-                                <div class="w-3/4 h-3 bg-slate-200 rounded-full"></div>
-                                <div class="w-1/2 h-2 bg-brand-accent/30 rounded-full"></div>
-                            </div>
-                        </div>
-                        <div class="flex gap-3 mb-4">
-                            <div class="w-16 h-16 bg-white rounded-2xl shadow-sm border border-slate-100 flex-shrink-0"></div>
-                            <div class="flex-1 space-y-2 pt-2">
-                                <div class="w-2/3 h-3 bg-slate-200 rounded-full"></div>
-                                <div class="w-1/2 h-2 bg-brand-accent/30 rounded-full"></div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-gray-300">
+                <a href="#problem" class="hover:text-brand-500 transition-colors">المشكل اليومي</a>
+                <a href="#how-it-works" class="hover:text-brand-500 transition-colors">كيفاش يخدم؟</a>
+                <a href="#simulator" class="hover:text-brand-500 transition-colors">محاكي المنيو</a>
+                <a href="#roi-calculator" class="hover:text-brand-500 transition-colors">حاسبة الأرباح</a>
+                <a href="#comparison" class="hover:text-brand-500 transition-colors">المقارنة</a>
+                <a href="#faq" class="hover:text-brand-500 transition-colors">أسئلة شائعة</a>
+            </nav>
 
-                    <!-- Scan Me Badge -->
-                    <div class="absolute bottom-4 left-4 bg-white px-3 py-2 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2">
-                        <i class="fa-solid fa-qrcode text-brand-blue"></i>
-                        <span class="text-[10px] font-bold text-slate-800">Restaurant Class</span>
-                    </div>
-                </div>
+            <!-- Header Action Button -->
+            <div class="flex items-center gap-3">
+                <a href="#contact-form" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-500/20 transition-all hover:scale-[1.02] active:scale-95">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>طلب دراسة مجانية</span>
+                </a>
+                <a href="https://wa.me/213542121829" target="_blank" class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </a>
             </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Features Section... -->
-        <section class="py-12 px-6 bg-white reveal border-y border-slate-100">
-            <div class="text-center mb-10">
-                <h2 class="text-2xl font-bold text-slate-800 mb-2">لماذا The Smart Menu؟</h2>
-                <p class="text-slate-500 text-sm">مصمم خصيصاً ليحل مشاكل المطاعم الجزائرية في أوقات الذروة.</p>
-            </div>
-
-            <div class="space-y-4">
-                <!-- Feature 1 -->
-                <div class="group bg-slate-50 hover:bg-brand-bluelight transition-colors p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-bolt text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-slate-800 font-bold mb-1">سرعة في وقت La Charge</h3>
-                        <p class="text-slate-500 text-xs leading-relaxed">الزبون يختار براحته، والطلب يصل للمطبخ بدون تأخير أو نسيان.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="group bg-slate-50 hover:bg-orange-50 transition-colors p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-white text-brand-accent flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-arrow-trend-up text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-slate-800 font-bold mb-1">رفع المبيعات (Upselling)</h3>
-                        <p class="text-slate-500 text-xs leading-relaxed">اقتراح الإضافات والمشروبات تلقائياً يرفع قيمة الفاتورة لكل طاولة.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="group bg-slate-50 hover:bg-brand-bluelight transition-colors p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-crown text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-slate-800 font-bold mb-1">صورة Premium للمطعم</h3>
-                        <p class="text-slate-500 text-xs leading-relaxed">حوامل أكريليك أنيقة تعكس مستوى احترافية ونظافة مطعمك.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Final CTA Section... -->
-        <section id="contact" class="py-16 px-6 reveal">
-            <div class="bg-brand-bluedark rounded-[32px] p-8 text-center relative overflow-hidden shadow-2xl">
-                <!-- Abstract BG inside card -->
-                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at top right, #3B82F6, transparent 70%);"></div>
-                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-accent/20 rounded-full blur-3xl"></div>
-
-                <div class="relative z-10">
-                    <span class="inline-block px-3 py-1 bg-white/10 text-white rounded-full text-[10px] font-bold tracking-widest mb-4 backdrop-blur-md border border-white/20">
-                        تجربة مجانية 48 ساعة
-                    </span>
-                    <h2 class="text-2xl font-black text-white mb-3">مستعد لتطوير مطعمك؟</h2>
-                    <p class="text-blue-100 text-sm mb-8 leading-relaxed">
-                        تواصل معنا الآن، وسنقوم بتجهيز نموذج مبدئي لقائمة مطعمك لترى الفرق بنفسك.
-                    </p>
-
-                    <!-- 🟢 ADVANCED BUTTON (Secondary Color) 🟢 -->
-                    <a href="https://wa.me/213542121829" target="_blank" class="btn-wow inline-flex items-center justify-center w-full py-4 rounded-2xl bg-brand-accent text-white font-black text-lg shadow-accent gap-2">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        تواصل معنا عبر واتساب
-                    </a>
-                    
-                    <p class="text-blue-200/50 text-[10px] mt-4">
-                        الرد فوري من طرف مستشارينا.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- STREAMING_CHUNK:Sticky Mobile Footer... -->
-        <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/90 backdrop-blur-lg border-t border-slate-100 z-50 max-w-md mx-auto sm:max-w-lg shadow-[0_-10px_20px_rgba(0,0,0,0.03)] flex justify-between items-center">
-            <div>
-                <p class="text-slate-800 text-sm font-bold">The Smart Menu</p>
-                <p class="text-slate-400 text-[10px]">طريقة أذكى لتسيير مطعمك</p>
-            </div>
-            <a href="https://wa.me/213542121829" target="_blank" class="bg-brand-blue text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-soft hover:bg-brand-bluedark transition-colors flex items-center gap-2">
-                احجز الآن
-            </a>
         </div>
+    </header>
 
-    </div>
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+        <!-- Background Ambient Lights -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <!-- STREAMING_CHUNK:Intersection Observer Script for Scroll Animations... -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Content Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    
+                    <!-- Algerian Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-500 font-bold text-xs sm:text-sm">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-500 animate-ping"></span>
+                        <span>🇩🇿 النظام الذكي الأقوى المطور للمطاعم الجزائرية</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        كل طابلة في مطعمك تقدر تدخللك أكثر...
+                        <span class="block mt-2 gradient-text">بصح واش راك تخلي يضيع كل نهار بلا ما تحس؟</span>
+                    </h1>
+
+                    <!-- Subheadline Hook -->
+                    <p class="text-lg sm:text-xl text-gray-300 leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
+                        وقت <span class="text-amber-400 font-bold">La Charge</span>... الزبون راه يستنى، السيرفور مستعجل، الكوزينة عامرة، والطلبات داخلة فوق بعضها. في وسط هاذ الفوضى، شحال من <span class="text-brand-500 font-bold">Supplément</span> ما تعرضش؟ وشحال من مدخول ضاع عليك؟
+                    </p>
+
+                    <!-- Key Benefits Bullets -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm font-semibold text-gray-300 text-right">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/40 border border-gray-700/50">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <span>تقليل الضغط على السرفورات وقت La Charge</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/40 border border-gray-700/50">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <span>زيادة متوسط الفاتورة (Ticket Moyen) أوتوماتيكياً</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/40 border border-gray-700/50">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <span>سرعة الفتح بدون التطبيق (Fast QR)</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-800/40 border border-gray-700/50">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span>يخدم بالـ Local Wi-Fi حتى لو انقطعت الإنترنت</span>
+                        </div>
+                    </div>
+
+                    <!-- Call To Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#contact-form" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-extrabold text-lg shadow-xl shadow-brand-500/25 flex items-center justify-center gap-3 transition-all hover:scale-105 active:scale-95">
+                            <span>طلب تجربة مجانية لمطعمك</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="https://wa.me/213542121829?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%84%D9%89%20%D9%86%D8%B8%D8%A7%D9%85%20Softy%20Pro%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/30 font-bold text-lg flex items-center justify-center gap-3 transition-all">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>احجز معاينة عبر WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <p class="text-xs text-gray-400 pt-1">
+                        <i class="fa-solid fa-shield-halved text-emerald-400 ml-1"></i> بدون أي التزام مالي - تجربة حية داخل مطعمك قبل الدفع.
+                    </p>
+                </div>
+
+                <!-- Hero Visual Element (Stand Acrylic Preview & Quick Scan) -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Card Stand Container -->
+                        <div class="glass-panel rounded-3xl p-6 text-center border border-gray-700/80 shadow-2xl relative overflow-hidden group">
+                            <!-- Glowing Top Ribbon -->
+                            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-500 via-emerald-400 to-amber-500"></div>
+
+                            <div class="mb-4 inline-flex p-3 rounded-2xl bg-brand-500/10 text-brand-500 text-3xl">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+
+                            <h3 class="text-2xl font-black text-white">Stand Acrylic Premium</h3>
+                            <p class="text-gray-400 text-sm mt-1">المظهر اللائق بطاولات مطعمك الرقمي</p>
+
+                            <!-- Interactive Mock QR Stand -->
+                            <div class="my-6 p-6 rounded-2xl bg-white text-gray-900 shadow-inner flex flex-col items-center justify-center relative">
+                                <div class="w-12 h-12 mb-2 bg-black rounded-lg flex items-center justify-center text-white font-bold text-xs">
+                                    SOFTY
+                                </div>
+                                <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                                    <i class="fa-solid fa-qrcode text-8xl text-gray-800"></i>
+                                </div>
+                                <span class="mt-3 font-bold text-xs text-gray-700 bg-gray-100 px-3 py-1 rounded-full border">الطاولة رقم 14</span>
+                                <span class="text-[11px] text-gray-500 mt-1 font-semibold">امسح الكاميرا لرؤية المنيو والطلب مباشرة</span>
+                            </div>
+
+                            <a href="#simulator" class="inline-flex items-center gap-2 text-brand-400 font-bold text-sm hover:underline">
+                                <span>جرب كيفاش يشوفها الزبون في التليفون</span>
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-20 bg-gradient-to-b from-gray-900 to-brand-dark relative border-t border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="text-amber-400 font-black text-xs uppercase tracking-widest bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20">
+                    واقع الخدمة اليومية في الجزائر
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    المشكل ماشي في الخدمة تاعك... <br>
+                    <span class="text-amber-400">المشكل أن النظام الحالي يخليك تخسر مداخيل كل يوم!</span>
+                </h2>
+                <p class="text-gray-300 text-base sm:text-lg">
+                    بلا ما يبانلك هاذ الشي في آخر النهار، هاذو هما الفرص الضائعة لي راك تفوتهم وقت الضغط:
+                </p>
+            </div>
+
+            <!-- Problem Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14">
+                
+                <!-- Card 1 -->
+                <div class="glass-card rounded-2xl p-6 border-red-500/20 hover:border-red-500/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl font-bold mb-4">
+                        <i class="fa-solid fa-cheese"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">شحال من Supplément ما تعرضش؟</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        السيرفور مزروب وباش يكمل بسرعة ينسى يسقسي الزبون: "تزيد فروم؟ تزيد صوص؟ تزيد دوبل فرماج؟". كل لا نعم ضائعة هي مداخيل صافية راحت.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-2xl p-6 border-amber-500/20 hover:border-amber-500/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl font-bold mb-4">
+                        <i class="fa-solid fa-bottle-water"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">شحال من مشروب ما تباعش؟</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        الزبون كي يطلب سندويش، المشروب الغازي أو العصير ما يتعرضش عليه في لحظة اتخاذ القرار، وفي أغلب الأحيان يكتفي بالماء أو ينساها.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-2xl p-6 border-purple-500/20 hover:border-purple-500/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl font-bold mb-4">
+                        <i class="fa-solid fa-ice-cream"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">شحال من Dessert كان يقدر يطلبو؟</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        لو كان الزبون شاف صورة التحلية أو الـ Tiramisu قدامو في الهاتف بعد الشبع، كان راح يطلبو بكل سهولة بلا ما يسقسي السيرفور.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Red Warning Banner -->
+            <div class="mt-12 p-6 rounded-2xl bg-red-950/40 border border-red-500/30 flex flex-col md:flex-row items-center gap-6 justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">النتيجة في آخر الشهر:</h4>
+                        <p class="text-gray-300 text-sm">تخسر مئات الآلاف من الدنانير ناتجة عن ضياع فرصة البيع الإضافية (Upselling) أوقات الذروة.</p>
+                    </div>
+                </div>
+                <a href="#roi-calculator" class="px-6 py-3 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm shrink-0 transition-colors">
+                    حسب شحال راك تخسر <i class="fa-solid fa-calculator ml-1"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- What is Softy Pro Section -->
+    <section class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-brand-500 font-bold text-xs uppercase tracking-widest bg-brand-500/10 px-4 py-1.5 rounded-full border border-brand-500/20">
+                        التكنولوجيا الذكية للمطاعم
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                        واش هو <span class="gradient-text">Softy Pro</span> ؟
+                    </h2>
+                    
+                    <div class="space-y-4 text-gray-300 text-lg">
+                        <p class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-xmark text-red-400 text-xl mt-1"></i>
+                            <span><strong class="text-white">ماشي Menu PDF:</strong> الـ PDF يتطلب تكبير الشاشة، ثقيل، وما يقترح والو على الزبون.</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-xmark text-red-400 text-xl mt-1"></i>
+                            <span><strong class="text-white">ماشي QR Code فقط:</strong> ليس مجرد رابط للعرض بل هو نظام طلب كامل متصل بالمطبخ.</span>
+                        </p>
+                        <p class="flex items-start gap-3 p-4 rounded-2xl bg-brand-500/10 border border-brand-500/30">
+                            <i class="fa-solid fa-circle-check text-brand-500 text-2xl mt-1"></i>
+                            <span><strong class="text-white">هو نظام يخدم بين الزبون والكوزينة بطريقة مباشرة:</strong> من أول Scan، حتى توصل الطلبية للكوزينة... كلشي يتم أوتوماتيك بدون أوراق، بدون نداءات، وبأقل نسبة أخطاء ممكنة.</span>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700">
+                            <div class="text-brand-500 text-2xl font-black">أقل من 2 ثانية</div>
+                            <div class="text-gray-400 text-xs mt-1">سرعة فتح المنيو على أي هاتف</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gray-800/50 border border-gray-700">
+                            <div class="text-amber-400 text-2xl font-black">0 أخطاء</div>
+                            <div class="text-gray-400 text-xs mt-1">في تفاصيل الإضافات وأرقام الطاولات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Flow Visualization -->
+                <div class="lg:col-span-6">
+                    <div class="glass-panel p-8 rounded-3xl border border-gray-700 space-y-6">
+                        <h3 class="text-xl font-bold text-white text-center pb-2 border-b border-gray-800">
+                            سلسلة الطلب الذكية السريعة ⚡
+                        </h3>
+
+                        <!-- Step 1 -->
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/40 border border-gray-700">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/20 text-brand-400 font-black flex items-center justify-center text-xl shrink-0">
+                                1
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">الزبون يقعد في الطابلة</h4>
+                                <p class="text-gray-400 text-xs">يلقى Stand Acrylic Premium، يفتح الكاميرا ويدير Scan في أقل من ثانيتين بدون App.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 font-black flex items-center justify-center text-xl shrink-0">
+                                2
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">يختار الطبق + اقتراح الإضافات (Upselling)</h4>
+                                <p class="text-gray-400 text-xs">مثلاً يختار Smash Burger... النظام يقترح أوتوماتيكياً: Cheese، Frites، Hamoud، Sauce.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 font-black flex items-center justify-center text-xl shrink-0">
+                                3
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">الطلبية تروح مباشرة للكوزينة</h4>
+                                <p class="text-gray-400 text-xs">بمجرد Confirmation تخرج في شاشة KDS أو الطابعة (Printer) بدون سوء فهم.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Menu Simulator Section -->
+    <section id="simulator" class="py-20 bg-gray-950 relative border-t border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brand-500 font-bold text-xs uppercase tracking-widest bg-brand-500/10 px-4 py-1.5 rounded-full border border-brand-500/20">
+                    جرب بنفسك الآن
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white">
+                    كيفاش يخدم الـ <span class="gradient-text">Upselling الذكي</span> ؟
+                </h2>
+                <p class="text-gray-300 text-base sm:text-lg">
+                    اختر الطبق في الهاتف المحاكي أدناه وشاهد كيف يرفع النظام الفاتورة بطريقة طبيعية ومحببة للزبون!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Simulated Smartphone Box -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="phone-screen w-full max-w-sm bg-gray-900 overflow-hidden text-gray-100">
+                        
+                        <!-- Phone Header -->
+                        <div class="bg-gray-800 p-4 border-b border-gray-700 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center text-white font-black text-xs">SP</div>
+                                <span class="font-bold text-sm">مطعم السعادة - الطاولة 08</span>
+                            </div>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-bold">Fast QR <i class="fa-solid fa-bolt"></i></span>
+                        </div>
+
+                        <!-- Phone Menu Screen Body -->
+                        <div class="p-4 space-y-4 h-[420px] overflow-y-auto" id="phone-content">
+                            
+                            <!-- Menu Category Tabs -->
+                            <div class="flex gap-2 overflow-x-auto pb-1 text-xs">
+                                <span class="bg-brand-500 text-white px-3 py-1.5 rounded-full font-bold whitespace-nowrap">البرغر المميز</span>
+                                <span class="bg-gray-800 text-gray-300 px-3 py-1.5 rounded-full font-bold whitespace-nowrap">البيتزا</span>
+                                <span class="bg-gray-800 text-gray-300 px-3 py-1.5 rounded-full font-bold whitespace-nowrap">المشروبات</span>
+                            </div>
+
+                            <!-- Dish Item Card -->
+                            <div class="bg-gray-800/80 rounded-2xl p-3 border border-gray-700 flex gap-3 items-center">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80" alt="Smash Burger" class="w-20 h-20 rounded-xl object-cover">
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-white text-sm">Smash Burger Double</h4>
+                                    <p class="text-[11px] text-gray-400">لحم بقر محلي، جبن شيدار، صوص خاصة</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="font-black text-brand-400 text-sm">750 دج</span>
+                                        <button onclick="openUpsellModal()" class="px-3 py-1 rounded-lg bg-brand-500 text-white font-bold text-xs hover:bg-brand-600 transition-colors flex items-center gap-1">
+                                            <span>اختيار</span>
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upselling Modal inside Phone (Hidden initially or Interactive) -->
+                            <div id="upsell-modal" class="hidden bg-gray-800 rounded-2xl p-4 border border-brand-500/50 space-y-3 shadow-xl">
+                                <div class="flex justify-between items-center border-b border-gray-700 pb-2">
+                                    <span class="font-bold text-xs text-amber-400">🔥 إضافات مقترحة أوتوماتيكياً:</span>
+                                    <span class="text-[10px] text-gray-400">Intermenu System</span>
+                                </div>
+
+                                <div class="space-y-2 text-xs">
+                                    <label class="flex items-center justify-between p-2 rounded-lg bg-gray-900/60 border border-gray-700 cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" id="add-cheese" onchange="calculateOrderTotal()" checked class="accent-brand-500 rounded">
+                                            <span>تزيد Double Cheese ؟</span>
+                                        </div>
+                                        <span class="text-emerald-400 font-bold">+100 دج</span>
+                                    </label>
+
+                                    <label class="flex items-center justify-between p-2 rounded-lg bg-gray-900/60 border border-gray-700 cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" id="add-frites" onchange="calculateOrderTotal()" checked class="accent-brand-500 rounded">
+                                            <span>تزيد Frites Extra ؟</span>
+                                        </div>
+                                        <span class="text-emerald-400 font-bold">+150 دج</span>
+                                    </label>
+
+                                    <label class="flex items-center justify-between p-2 rounded-lg bg-gray-900/60 border border-gray-700 cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" id="add-drink" onchange="calculateOrderTotal()" checked class="accent-brand-500 rounded">
+                                            <span>تزيد Hamoud Boualem ؟</span>
+                                        </div>
+                                        <span class="text-emerald-400 font-bold">+100 دج</span>
+                                    </label>
+
+                                    <label class="flex items-center justify-between p-2 rounded-lg bg-gray-900/60 border border-gray-700 cursor-pointer">
+                                        <div class="flex items-center gap-2">
+                                            <input type="checkbox" id="add-sauce" onchange="calculateOrderTotal()" class="accent-brand-500 rounded">
+                                            <span>تزيد Sauce Maison ؟</span>
+                                        </div>
+                                        <span class="text-emerald-400 font-bold">+50 دج</span>
+                                    </label>
+                                </div>
+
+                                <div class="pt-2 border-t border-gray-700 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[10px] text-gray-400 block">المجموع الجديد:</span>
+                                        <span id="order-total" class="font-black text-amber-400 text-base">1100 دج</span>
+                                    </div>
+                                    <button onclick="sendSimulatedOrder()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-emerald-600 text-white font-bold text-xs shadow-lg hover:scale-105 transition-all">
+                                        إرسال للكوزينة ⚡
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Phone Bottom Bar -->
+                        <div class="bg-gray-800 p-3 border-t border-gray-700 text-center text-[10px] text-gray-400">
+                            اضغط على "اختيار" لتجربة اقتراح الإضافات
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Simulated Kitchen KDS Display -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="glass-panel p-6 rounded-3xl border border-gray-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <h3 class="font-bold text-white text-lg">شاشة المطبخ (KDS Display)</h3>
+                            </div>
+                            <span class="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full border border-gray-700">استقبال فوري مياشر</span>
+                        </div>
+
+                        <div id="kds-ticket" class="bg-gray-900 border border-gray-800 rounded-2xl p-5 font-mono text-sm space-y-3">
+                            <div class="flex justify-between items-center text-amber-400 border-b border-gray-800 pb-2">
+                                <span class="font-bold">طاولة: #08</span>
+                                <span class="text-xs text-gray-400" id="ticket-time">الآن</span>
+                            </div>
+                            
+                            <div class="space-y-1 text-gray-300 text-xs">
+                                <div class="font-bold text-white text-sm">1x Smash Burger Double</div>
+                                <div class="text-emerald-400 pr-3">↳ + Double Cheese</div>
+                                <div class="text-emerald-400 pr-3">↳ + Frites Extra</div>
+                                <div class="text-emerald-400 pr-3">↳ + Hamoud Boualem</div>
+                            </div>
+
+                            <div class="border-t border-gray-800 pt-2 flex justify-between font-bold text-white text-sm">
+                                <span>المجموع:</span>
+                                <span class="text-emerald-400" id="kds-total">1100 دج</span>
+                            </div>
+
+                            <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-2 rounded-lg text-center text-xs font-bold" id="kds-status">
+                                <i class="fa-solid fa-check-double ml-1"></i> الطلب وصل للكوزينة في أقل من ثانية!
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 rounded-xl bg-gray-800/40 text-xs text-gray-300 space-y-2 border border-gray-700/50">
+                            <p class="font-bold text-white"><i class="fa-solid fa-lightbulb text-amber-400 ml-1"></i> لاحظ الفرق:</p>
+                            <p>بدون Softy Pro: كان الطبق ينباع بـ <span class="text-red-400 font-bold">750 دج</span> فقط.</p>
+                            <p>مع Softy Pro: أصبحت قيمة الطلب <span class="text-emerald-400 font-bold">1100 دج</span> (+350 دج فائدة إضافية بدون جهد السيرفور!).</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ROI Calculator Section -->
+    <section id="roi-calculator" class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-amber-400 font-black text-xs uppercase tracking-widest bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20">
+                        حاسبة الأرباح الضائعة 📈
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                        شحال راك تخلي يضيع كل شهر؟
+                    </h2>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        إذا كان عندك 40 طاولة، وكل طاولة زادت فقط <span class="text-amber-400 font-bold">150 دج إضافية</span> في الفاتورة عبر الإضافات والمشروبات... أحسب الفرق الشاسع في شهر كامل!
+                    </p>
+
+                    <div class="p-4 rounded-2xl bg-gray-800/60 border border-gray-700 space-y-3">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-wider">قاعدة الـ Menu Engineering الحديثة:</div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            "الـ Menu الذكي ما يكتفي بعرض الأطباق، بل يساعد على توجيه الزبون نحو إضافات مناسبة في وقت اتخاذ القرار بالضبط."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Calculator Card -->
+                <div class="lg:col-span-7">
+                    <div class="glass-panel p-8 rounded-3xl border border-brand-500/30 shadow-2xl relative">
+                        <div class="space-y-6">
+                            
+                            <!-- Slider 1: Number of Tables -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="font-bold text-white text-sm">عدد الطاولات في مطعمك:</label>
+                                    <span id="tables-count-val" class="text-xl font-black text-brand-400">40 طاولة</span>
+                                </div>
+                                <input type="range" id="tables-slider" min="5" max="100" value="40" step="5" oninput="updateCalculations()" class="w-full accent-brand-500 h-2 bg-gray-700 rounded-lg cursor-pointer">
+                            </div>
+
+                            <!-- Slider 2: Average Upsell per Table -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="font-bold text-white text-sm">معدل الإضافة المقترحة لكل طاولة (Suppléments / المشروبات):</label>
+                                    <span id="upsell-amount-val" class="text-xl font-black text-amber-400">150 دج</span>
+                                </div>
+                                <input type="range" id="upsell-slider" min="50" max="500" value="150" step="25" oninput="updateCalculations()" class="w-full accent-amber-500 h-2 bg-gray-700 rounded-lg cursor-pointer">
+                            </div>
+
+                            <!-- Slider 3: Table Turnover / Services per day -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="font-bold text-white text-sm">عدد الزبائن لكل طاولة يومياً (Turnover):</label>
+                                    <span id="turnover-val" class="text-xl font-black text-blue-400">3 خدمات</span>
+                                </div>
+                                <input type="range" id="turnover-slider" min="1" max="8" value="3" step="1" oninput="updateCalculations()" class="w-full accent-blue-500 h-2 bg-gray-700 rounded-lg cursor-pointer">
+                            </div>
+
+                            <!-- Dynamic Calculation Output Cards -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gray-800">
+                                
+                                <div class="p-5 rounded-2xl bg-gray-900/80 border border-gray-800">
+                                    <span class="text-xs text-gray-400 font-bold block mb-1">الزيادة اليومية المتوقعة:</span>
+                                    <span id="daily-gain" class="text-2xl font-black text-white">18,000 دج</span>
+                                    <span class="text-[10px] text-emerald-400 block mt-1">+1.8 مليون سنتيم / يومياً</span>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-gradient-to-tr from-brand-900/60 to-emerald-900/40 border border-emerald-500/40">
+                                    <span class="text-xs text-emerald-300 font-bold block mb-1">الزيادة الشهرية الصافية:</span>
+                                    <span id="monthly-gain" class="text-3xl font-black text-emerald-400">540,000 دج</span>
+                                    <span class="text-[11px] text-amber-300 font-bold block mt-1">+54 مليون سنتيم / شهرياً 🔥</span>
+                                </div>
+
+                            </div>
+
+                            <div class="text-center pt-2">
+                                <a href="#contact-form" class="inline-flex items-center gap-2 text-sm font-bold text-brand-400 hover:text-brand-300">
+                                    <span>احصل على هذا الفارق لمطعمك الآن</span>
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="py-20 bg-gray-950 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brand-500 font-bold text-xs uppercase tracking-widest bg-brand-500/10 px-4 py-1.5 rounded-full border border-brand-500/20">
+                    مقارنة صريحة
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white">
+                    Menu ورقي <span class="text-gray-500">VS</span> <span class="gradient-text">Softy Pro</span>
+                </h2>
+                <p class="text-gray-300 text-base sm:text-lg">
+                    لماذا تتجه أفضل المطاعم والمقاهي في الجزائر نحو التخلي عن المنيو الورقي التقليدي؟
+                </p>
+            </div>
+
+            <!-- Comparison Table Component -->
+            <div class="glass-panel rounded-3xl overflow-hidden border border-gray-800 shadow-2xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-gray-900/90 border-b border-gray-800 text-sm sm:text-base">
+                                <th class="p-5 text-gray-400 font-bold w-1/3">المعيار / الميزة</th>
+                                <th class="p-5 text-red-400 font-bold w-1/3 bg-red-950/20 border-r border-l border-gray-800">
+                                    <i class="fa-solid fa-book-open ml-2"></i> Menu ورقي تقليدي
+                                </th>
+                                <th class="p-5 text-emerald-400 font-bold w-1/3 bg-emerald-950/20">
+                                    <i class="fa-solid fa-qrcode ml-2"></i> Softy Pro الذكي
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800/60 text-xs sm:text-sm">
+                            
+                            <tr>
+                                <td class="p-5 font-bold text-white">المظهر والنظافة</td>
+                                <td class="p-5 text-gray-400 bg-red-950/10 border-r border-l border-gray-800">يتوسخ بسرعة وينقطع مع الاستعمال اليومي</td>
+                                <td class="p-5 text-emerald-300 font-bold bg-emerald-950/10">Stand Acrylic Premium أنيق وعصري</td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-5 font-bold text-white">تعديل الأسعار والمنتجات</td>
+                                <td class="p-5 text-gray-400 bg-red-950/10 border-r border-l border-gray-800">كل تعديل يحتاج إعادة طباعة جديدة ومصاريف</td>
+                                <td class="p-5 text-emerald-300 font-bold bg-emerald-950/10">تعديل الأسعار والإخفاء في دقائق معدودة</td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-5 font-bold text-white">اقتراح الإضافات (Upselling)</td>
+                                <td class="p-5 text-gray-400 bg-red-950/10 border-r border-l border-gray-800">السيرفور ينسى يقترح خاصة وقت الضغط</td>
+                                <td class="p-5 text-emerald-300 font-bold bg-emerald-950/10">النظام يقترح تلقائياً مع كل طبق مختار</td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-5 font-bold text-white">دقة الطلبيات</td>
+                                <td class="p-5 text-gray-400 bg-red-950/10 border-r border-l border-gray-800">أخطاء متكررة في الفهم، الإضافات ورقم الطاولة</td>
+                                <td class="p-5 text-emerald-300 font-bold bg-emerald-950/10">إرسال مباشر ودقيق بشاشة المطبخ KDS</td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-5 font-bold text-white">الصورة الذهنية للمطعم</td>
+                                <td class="p-5 text-gray-400 bg-red-950/10 border-r border-l border-gray-800">مظهر قديم بطيء لا يواكب التطور</td>
+                                <td class="p-5 text-emerald-300 font-bold bg-emerald-950/10">صورة احترافية تعزز ثقة الزبون بالمطعم</td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-5 font-bold text-white">التكلفة على المدى الطويل</td>
+                                <td class="p-5 text-gray-400 bg-red-950/10 border-r border-l border-gray-800">تكلفة طباعة متكررة وضياع فرصة المبيعات</td>
+                                <td class="p-5 text-emerald-300 font-bold bg-emerald-950/10">تحديثات بدون طباعة + زيادة متوسط الفاتورة</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Objections & Reassurance Section -->
+    <section class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Objection 1: Internet Cut-off -->
+                <div class="glass-panel p-8 rounded-3xl border border-gray-700 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white">إذا تقطع الإنترنت؟</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        هذا أول سؤال يطرحو أغلب أصحاب المطاعم في الجزائر. لهذا النظام مصمم باش يخدم داخل الشبكة المحلية <strong class="text-emerald-400">(Local Wi-Fi)</strong> عندما يكون الإعداد مناسبًا.
+                    </p>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        بالتالي تبقى أوامر الطاولات تنتقل داخلياً بين الزبون وشاشة المطبخ بدون الاعتماد على اتصال الإنترنت الخارجي حسب طريقة النشر المعتمدة.
+                    </p>
+                    <div class="pt-2 flex items-center gap-2 text-xs text-emerald-400 font-bold">
+                        <i class="fa-solid fa-shield-check"></i> استمرارية الخدمة 100% بدون انقطاع
+                    </div>
+                </div>
+
+                <!-- Objection 2: Staff Adaptability -->
+                <div class="glass-panel p-8 rounded-3xl border border-gray-700 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white">والعمال؟ صعيب يتعلموه؟</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        ما يحتاجوش Formation طويلة! السيرفور يكمل خدمتو عادي، والكوزينة تشوف الطلبات بطريقة واضحة جداً وبأرقام ألوان مميزة.
+                    </p>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        وفي أغلب الحالات يكفي شرح عملي قصير جداً (أقل من 15 دقيقة) باش الفريق يتعود على النظام ويفهم طريقة استقبال الأوامر.
+                    </p>
+                    <div class="pt-2 flex items-center gap-2 text-xs text-amber-400 font-bold">
+                        <i class="fa-solid fa-user-check"></i> واجهة بسيطة جداً باللغة العربية والفرنسية
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How to Start Section -->
+    <section class="py-20 bg-gray-950 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-brand-500 font-bold text-xs uppercase tracking-widest bg-brand-500/10 px-4 py-1.5 rounded-full border border-brand-500/20">
+                    سهولة الانطلاق
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white">
+                    كيفاش تبدأ معنا في <span class="gradient-text">3 خطوات فقط</span> ؟
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Step 1 -->
+                <div class="glass-card rounded-2xl p-8 relative border-gray-800 hover:border-brand-500/50 transition-all text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-500 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-brand-500/30">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">الخطوة الأولى</h3>
+                    <p class="text-gray-300 text-sm">ابعث النا المنيو الحالي تاع مطعمك (ورقي أو صور).</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card rounded-2xl p-8 relative border-gray-800 hover:border-brand-500/50 transition-all text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-amber-500/30">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">الخطوة الثانية</h3>
+                    <p class="text-gray-300 text-sm">نحضرو النسخة الرقمية، ونبرمج جميع المنتجات والإضافات والأسعار.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card rounded-2xl p-8 relative border-gray-800 hover:border-brand-500/50 transition-all text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/30">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">الخطوة الثالثة</h3>
+                    <p class="text-gray-300 text-sm">نوصلك Stand Acrylic Premium، نركب النظام، ونبدأ معاك تجربة حية داخل المطعم.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Free Study / Lead Contact Form Section -->
+    <section id="contact-form" class="py-20 bg-gradient-to-b from-brand-dark to-gray-950 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl border border-brand-500/40 shadow-2xl relative overflow-hidden">
+                
+                <div class="text-center space-y-3 mb-10">
+                    <span class="text-brand-500 font-bold text-xs uppercase tracking-widest bg-brand-500/10 px-4 py-1.5 rounded-full border border-brand-500/20">
+                        جرب النظام داخل مطعمك
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">
+                        طلب دراسة وتجربة مجانية لمطعمك
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base">
+                        قبل أي التزام وقبل أي دفع، تقدر تشوف كيفاش يخدم داخل الخدمة اليومية وتتأكد إذا يناسبك.
+                    </p>
+                </div>
+
+                <!-- Algerian Restaurant Contact Form -->
+                <form id="lead-form" onsubmit="handleFormSubmit(event)" class="space-y-6 text-right">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Restaurant Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">اسم المطعم / المقهى <span class="text-red-400">*</span></label>
+                            <input type="text" id="restaurant_name" required placeholder="مثال: مطعم السعادة" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                        </div>
+
+                        <!-- Owner Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">اسم المسير / المالك <span class="text-red-400">*</span></label>
+                            <input type="text" id="owner_name" required placeholder="مثال: محمد بلقاسم" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Role -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">المنصب <span class="text-red-400">*</span></label>
+                            <select id="role" required class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                                <option value="">اختر المنصب...</option>
+                                <option value="مالك المطعم (Propriétaire)">مالك المطعم (Propriétaire)</option>
+                                <option value="مدير التشغيل (Gérant)">مدير التشغيل (Gérant)</option>
+                                <option value="مسؤول الكوزينة (Chef Kitchen)">مسؤول الكوزينة (Chef)</option>
+                                <option value="آخر">آخر</option>
+                            </select>
+                        </div>
+
+                        <!-- Activity Type -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">نوع النشاط <span class="text-red-400">*</span></label>
+                            <select id="activity_type" required class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                                <option value="">اختر نوع النشاط...</option>
+                                <option value="Fast Food / Pizzeria">Fast Food / Pizzeria</option>
+                                <option value="مطعم فاخر (Restaurant Gastronomique)">مطعم فاخر (Restaurant Gastronomique)</option>
+                                <option value="Grillades & Rôtisserie">Grillades & Rôtisserie</option>
+                                <option value="Café & Salon de thé">Café & Salon de thé</option>
+                                <option value="آخر">آخر</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        
+                        <!-- Wilaya (All 58 Algerian Wilayas) -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">الولاية <span class="text-red-400">*</span></label>
+                            <select id="wilaya" required class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                                <option value="">اختر الولاية...</option>
+                                <option value="01 - أدرار">01 - أدرار</option>
+                                <option value="02 - الشلف">02 - الشلف</option>
+                                <option value="03 - الأغواط">03 - الأغواط</option>
+                                <option value="04 - أم البواقي">04 - أم البواقي</option>
+                                <option value="05 - باتنة">05 - باتنة</option>
+                                <option value="06 - بجاية">06 - بجاية</option>
+                                <option value="07 - بسكرة">07 - بسكرة</option>
+                                <option value="08 - بشار">08 - بشار</option>
+                                <option value="09 - البليدة">09 - البليدة</option>
+                                <option value="10 - البويرة">10 - البويرة</option>
+                                <option value="11 - تمنراست">11 - تمنراست</option>
+                                <option value="12 - تبسة">12 - تبسة</option>
+                                <option value="13 - تلمسان">13 - تلمسان</option>
+                                <option value="14 - تيارت">14 - تيارت</option>
+                                <option value="15 - تيزي وزو">15 - تيزي وزو</option>
+                                <option value="16 - الجزائر العاصمة">16 - الجزائر العاصمة</option>
+                                <option value="17 - الجلفة">17 - الجلفة</option>
+                                <option value="18 - جيجل">18 - جيجل</option>
+                                <option value="19 - سطيف">19 - سطيف</option>
+                                <option value="20 - سعيدة">20 - سعيدة</option>
+                                <option value="21 - سكيكدة">21 - سكيكدة</option>
+                                <option value="22 - سيدي بلعباس">22 - سيدي بلعباس</option>
+                                <option value="23 - عنابة">23 - عنابة</option>
+                                <option value="24 - قالمة">24 - قالمة</option>
+                                <option value="25 - قسنطينة">25 - قسنطينة</option>
+                                <option value="26 - المدية">26 - المدية</option>
+                                <option value="27 - مستغانم">27 - مستغانم</option>
+                                <option value="28 - المسيلة">28 - المسيلة</option>
+                                <option value="29 - معسكر">29 - معسكر</option>
+                                <option value="30 - ورقلة">30 - ورقلة</option>
+                                <option value="31 - وهران">31 - وهران</option>
+                                <option value="32 - البيض">32 - البيض</option>
+                                <option value="33 - إليزي">33 - إليزي</option>
+                                <option value="34 - برج بوعريريج">34 - برج بوعريريج</option>
+                                <option value="35 - بومرداس">35 - بومرداس</option>
+                                <option value="36 - الطارف">36 - الطارف</option>
+                                <option value="37 - تندوف">37 - تندوف</option>
+                                <option value="38 - تسمسيلت">38 - تسمسيلت</option>
+                                <option value="39 - الوادي">39 - الوادي</option>
+                                <option value="40 - خنشلة">40 - خنشلة</option>
+                                <option value="41 - سوق أهراس">41 - سوق أهراس</option>
+                                <option value="42 - تيبازة">42 - تيبازة</option>
+                                <option value="43 - ميلة">43 - ميلة</option>
+                                <option value="44 - عين الدفلى">44 - عين الدفلى</option>
+                                <option value="45 - النعامة">45 - النعامة</option>
+                                <option value="46 - عين تموشنت">46 - عين تموشنت</option>
+                                <option value="47 - غرداية">47 - غرداية</option>
+                                <option value="48 - غليزان">48 - غليزان</option>
+                                <option value="49 - تيميمون">49 - تيميمون</option>
+                                <option value="50 - برج باجي مختار">50 - برج باجي مختار</option>
+                                <option value="51 - أولاد جلال">51 - أولاد جلال</option>
+                                <option value="52 - بني عباس">52 - بني عباس</option>
+                                <option value="53 - عين صالح">53 - عين صالح</option>
+                                <option value="54 - عين قزام">54 - عين قزام</option>
+                                <option value="55 - تقرت">55 - تقرت</option>
+                                <option value="56 - جانت">56 - جانت</option>
+                                <option value="57 - المغير">57 - المغير</option>
+                                <option value="58 - المنيعة">58 - المنيعة</option>
+                            </select>
+                        </div>
+
+                        <!-- Number of Tables -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">عدد الطاولات <span class="text-red-400">*</span></label>
+                            <input type="number" id="tables_num" required placeholder="مثال: 30" min="1" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 mb-2">رقم الهاتف <span class="text-red-400">*</span></label>
+                            <input type="tel" id="phone_num" required placeholder="05 / 06 / 07 ..." class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm" dir="ltr">
+                        </div>
+
+                    </div>
+
+                    <!-- Best Time to Call -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-2">الوقت المناسب للاتصال بك <span class="text-red-400">*</span></label>
+                        <select id="best_time" required class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:border-brand-500 focus:outline-none text-sm">
+                            <option value="الصباح (09:00 - 12:00)">الصباح (09:00 - 12:00)</option>
+                            <option value="الظهيرة (12:00 - 16:00)">الظهيرة (12:00 - 16:00)</option>
+                            <option value="المساء (16:00 - 20:00)">المساء (16:00 - 20:00)</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-emerald-600 hover:from-brand-600 hover:to-emerald-700 text-white font-black text-lg shadow-xl shadow-brand-500/25 transition-all hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-2">
+                        <span>إرسال طلب المعاينة الآن</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-gray-900 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <h3 class="text-2xl font-black text-white text-center mb-8">أسئلة متكررة من أصحاب المطاعم</h3>
+            
+            <div class="space-y-4">
+                <details class="glass-panel rounded-2xl p-4 border border-gray-800 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between items-center text-sm">
+                        <span>هل يحتاج الزبون تحميل تطبيق (Application)؟</span>
+                        <i class="fa-solid fa-chevron-down text-brand-500 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-gray-400 text-xs mt-3 leading-relaxed">
+                        لا إطلاقاً! يفتح المنيو فوراً من كاميرا الهاتف العادية بدون أي تحميل وبدون تعقيد (Fast QR System).
+                    </p>
+                </details>
+
+                <details class="glass-panel rounded-2xl p-4 border border-gray-800 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between items-center text-sm">
+                        <span>كيف يتم تركيب وتوصيل Stand Acrylic؟</span>
+                        <i class="fa-solid fa-chevron-down text-brand-500 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-gray-400 text-xs mt-3 leading-relaxed">
+                        فريقنا يتكفل بالطبع والتجهيز والبرمجة بالكامل، ثم نقوم بتوصيل وتركيب الحوامل الشفافة (Stand Acrylic) في جميع طاولات مطعمك.
+                    </p>
+                </details>
+
+                <details class="glass-panel rounded-2xl p-4 border border-gray-800 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between items-center text-sm">
+                        <span>هل يمكنني تجربة النظام مجاناً قبل الشراء؟</span>
+                        <i class="fa-solid fa-chevron-down text-brand-500 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-gray-400 text-xs mt-3 leading-relaxed">
+                        نعم! نتيح لك تجربة عملية حية داخل مطعمك للتأكد من سهولته وملاءمته لفريق عملك قبل أي التزام مالي.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-gray-950 border-t border-gray-900 text-center text-gray-500 text-xs">
+        <div class="max-w-7xl mx-auto px-4 space-y-4">
+            <div class="flex justify-center items-center gap-2 text-white font-bold text-lg">
+                <span class="text-brand-500">Softy</span>Pro
+            </div>
+            <p>جميع الحقوق محفوظة © 2026 - Softy Pro Restaurant Management Systems 🇩🇿</p>
+            <p class="text-gray-400">للتواصل المباشر عبر الهاتف والـ WhatsApp: <a href="https://wa.me/213542121829" class="text-emerald-400 font-bold" dir="ltr">+213 542 12 18 29</a></p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button for WhatsApp -->
+    <a href="https://wa.me/213542121829?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%84%D9%89%20%D9%86%D8%B8%D8%A7%D9%85%20Softy%20Pro" target="_blank" class="fixed bottom-6 left-6 z-50 p-4 rounded-full bg-emerald-500 text-white font-bold shadow-2xl pulse-glow hover:bg-emerald-600 transition-all flex items-center justify-center gap-2">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-xs">تواصل معنا عبر WhatsApp</span>
+    </a>
+
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
+        function openUpsellModal() {
+            const modal = document.getElementById('upsell-modal');
+            modal.classList.remove('hidden');
+            calculateOrderTotal();
+        }
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        // Unobserve after showing
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+        function calculateOrderTotal() {
+            let base = 750;
+            if (document.getElementById('add-cheese').checked) base += 100;
+            if (document.getElementById('add-frites').checked) base += 150;
+            if (document.getElementById('add-drink').checked) base += 100;
+            if (document.getElementById('add-sauce').checked) base += 50;
 
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach(el => observer.observe(el));
-        });
+            document.getElementById('order-total').innerText = base + ' دج';
+        }
+
+        function sendSimulatedOrder() {
+            const totalText = document.getElementById('order-total').innerText;
+            const kdsTotal = document.getElementById('kds-total');
+            const kdsStatus = document.getElementById('kds-status');
+            const now = new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+
+            kdsTotal.innerText = totalText;
+            document.getElementById('ticket-time').innerText = now;
+            
+            kdsStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري استلام الطلب...';
+            kdsStatus.className = "bg-amber-500/10 border border-amber-500/30 text-amber-400 p-2 rounded-lg text-center text-xs font-bold animate-pulse";
+
+            setTimeout(() => {
+                kdsStatus.innerHTML = '<i class="fa-solid fa-circle-check ml-1"></i> وصل الطلب للكوزينة مباشرة!';
+                kdsStatus.className = "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-2 rounded-lg text-center text-xs font-bold";
+            }, 600);
+        }
+
+        function updateCalculations() {
+            const tables = parseInt(document.getElementById('tables-slider').value);
+            const upsell = parseInt(document.getElementById('upsell-slider').value);
+            const turnover = parseInt(document.getElementById('turnover-slider').value);
+
+            document.getElementById('tables-count-val').innerText = tables + ' طاولة';
+            document.getElementById('upsell-amount-val').innerText = upsell + ' دج';
+            document.getElementById('turnover-val').innerText = turnover + ' خدمات';
+
+            const daily = tables * upsell * turnover;
+            const monthly = daily * 30;
+
+            document.getElementById('daily-gain').innerText = daily.toLocaleString('ar-DZ') + ' دج';
+            document.getElementById('monthly-gain').innerText = monthly.toLocaleString('ar-DZ') + ' دج';
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const restName = document.getElementById('restaurant_name').value;
+            const ownerName = document.getElementById('owner_name').value;
+            const role = document.getElementById('role').value;
+            const activity = document.getElementById('activity_type').value;
+            const wilaya = document.getElementById('wilaya').value;
+            const tables = document.getElementById('tables_num').value;
+            const phone = document.getElementById('phone_num').value;
+            const bestTime = document.getElementById('best_time').value;
+
+            const message = `السلام عليكم، أود طلب دراسة وتجربة مجانية لنظام Softy Pro:\n\n` +
+                            `• اسم المطعم: ${restName}\n` +
+                            `• المالك/المسير: ${ownerName} (${role})\n` +
+                            `• نوع النشاط: ${activity}\n` +
+                            `• الولاية: ${wilaya}\n` +
+                            `• عدد الطاولات: ${tables}\n` +
+                            `• رقم الهاتف: ${phone}\n` +
+                            `• الوقت المناسب للاتصال: ${bestTime}`;
+
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/213542121829?text=${encodedMsg}`;
+
+            window.open(waUrl, '_blank');
+        }
+
+        // Initialize calculations on page load
+        window.onload = function() {
+            updateCalculations();
+        };
     </script>
 </body>
 </html>
-```eof
-
-### مميزات هذه النسخة (Light Theme & Advanced Motion):
-1. **ألوان متناسقة ومشرقة:** استخدام لون `Royal Blue` القوي مع خلفية بيضاء و `Off-white` نقي جداً، ولمسات من اللون الأصفر/البرتقالي `Amber` لشد الانتباه للأزرار والكلمات المفتاحية.
-2. **حركة متقدمة في الأزرار (Advanced Button Motion):** 
-   - أضفت حركة "لمعان" مستمرة تتحرك فوق الزر بتدرج لوني يعطي إحساساً بالفخامة (Shine Animation).
-   - تأثير الطفو والتكبير عند التمرير أو اللمس.
-   - ظل مشع ذكي للون البرتقالي `shadow-accent`.
-3. **تصميم نظيف ومباشر (Simple & Convincing):** تخلصت من العناصر الكثيرة واحتفظت بـ 3 أقسام رئيسية تقنع الزبون مباشرة دون تشتيت (Hero، 3 فوائد رئيسية، CTA).
-4. **حركة طفو للواجهة (Floating Mockup):** رسمت واجهة مطعم وهمية (Mockup) تطفو ببطء أسفل العنوان الرئيسي لإعطاء ديناميكية للشاشة دون استخدام صور ثقيلة.
-
-**طريقة رؤية المعاينة:** اضغط على زر **Preview** (المعاينة) الموجود أعلى نافذة هذا الكود لتراه يعمل بتأثيراته الحركية الكاملة!
-الملف أعلاه هو `HTML` واحد جاهز 100% لتضعه مباشرة في `GitHub Pages`.
